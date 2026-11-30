@@ -159,19 +159,21 @@ fetch("traces.json").then(response => {
     select("memory").replaceChildren(...Object.entries(snapshot.memory).map(([role, entries]) => {
       const details = document.createElement("details");
       const summary = document.createElement("summary");
-      const text = document.createElement("pre");
+      const text = document.createElement("div");
       const value = entries.map(entry => entry.line).join("\n");
       summary.textContent = `${role} · ${bytes(value).toLocaleString()} / ${result.limits[role].toLocaleString()} bytes`;
-      text.textContent = value || "No retained records.";
+      text.className = "memory-text";
+      text.textContent = entries.map(entry => entry.line.trim()).join(" ") || "No retained records.";
       details.dataset.role = role;
       details.open = !closed.has(role);
       const saved = document.createElement("h3");
       saved.textContent = "Retained memory";
       const pending = document.createElement("h3");
       pending.textContent = "New messages since last save";
-      const newMessages = document.createElement("pre");
+      const newMessages = document.createElement("div");
+      newMessages.className = "memory-text";
       newMessages.textContent = snapshot.incoming[role]
-        .map(event => `[${event.number}] ${event.role}: ${event.text}`).join("\n") || "No new messages.";
+        .map(event => `[${event.number}] ${event.role}: ${event.text}`).join(" ") || "No new messages.";
       details.append(summary, saved, text, pending, newMessages);
       return details;
     }));

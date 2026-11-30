@@ -19,7 +19,6 @@ ol { padding-left: 23px; }
 li { margin: 8px 0; line-height: 1.45; }
 details { border-top: 1px solid #d4e0e4; padding: 8px 0; }
 summary { cursor: pointer; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-height: 1.5; }
 @media (max-width: 720px) { .columns { grid-template-columns: 1fr; } main { padding-top: 26px; } }
 .scenario { background: white; border: 1px solid #d4e0e4; border-radius: 8px; padding: 17px; margin-top: 24px; }
 .scenario > :last-child { margin-bottom: 0; }
@@ -32,7 +31,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-hei
 .memory-controls button { min-width: 42px; border: 1px solid #aabcc5; border-radius: 6px; background: white; font-size: 1.4rem; color: inherit; cursor: pointer; }
 .memory-controls button:disabled { opacity: .45; cursor: default; }
 #memory h3 { font-size: .82rem; margin-bottom: 4px; }
-#memory pre { margin-top: 4px; max-height: 18rem; overflow: auto; }
+.memory-text { margin-top: 4px; max-height: 18rem; overflow: auto; overflow-wrap: anywhere; font-size: .85rem; line-height: 1.5; }
 .pilot-results { margin-top: 40px; }
 .pilot-results h2 { font-size: 1.65rem; }
 .pilot-results > p { max-width: 78ch; }

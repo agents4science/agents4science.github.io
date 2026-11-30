@@ -6,7 +6,7 @@ The course operates as an instrumented agent deployment: every student agent run
 
 ## Instruments
 
-**I1. Course gateway (keystone; new build).** A model-access proxy through which all student agents call LLM APIs: per-student keys, token metering, hard and soft budget caps, complete request/response logging, and model-agnostic routing. One component provides budgets, traces, and provider independence at once; everything else attaches to it. Build on an existing open-source LLM proxy rather than from scratch. *Status (Nov 9): local stack verified end to end --- fresh key provisioned and smoke-tested against a live Argonne-lane model, with identity, session, cap, and shadow-priced spend all present in the trace. ALCF catalog drift bit once already (Qwen3-Coder withdrawn within a month; lane retargeted to gpt-oss-120b + Llama-3.1-70B, token-refresh cron installed on the dev machine). Remaining: AWS deployment, TLS, model pinning, commercial provider keys (lane 1 runs keyless-mock only until credits land).* Security requirements (these are IRB protocol commitments, not preferences): TLS on all connections, encryption at rest, role-based administrative access with University 2FA, students able to access only their own sessions, access logging, no unauthenticated endpoints.
+**I1. Course gateway (keystone; new build).** A model-access proxy through which all student agents call LLM APIs: per-student keys, token metering, hard and soft budget caps, complete request/response logging, and model-agnostic routing. One component provides budgets, traces, and provider independence at once; everything else attaches to it. Build on an existing open-source LLM proxy rather than from scratch. *Status (Nov 9): local stack verified end to end --- fresh key provisioned and smoke-tested against a live Argonne-lane model, with identity, session, cap, and shadow-priced spend all present in the trace. ALCF catalog drift bit once already (Qwen3-Coder withdrawn within a month; lane retargeted to gpt-oss-120b + Llama-3.1-70B, token-refresh cron installed on the dev machine). Remaining: AWS deployment, TLS, model pinning, commercial provider keys (lane 1 runs keyless-mock only until credits land).* Security requirements (student traces are course records): TLS on all connections, encryption at rest, role-based administrative access with University 2FA, students able to access only their own sessions, access logging, no unauthenticated endpoints.
 
 **I2. Budget governor (adapt [Bursar](../Bursar/)).** Policy layer on the gateway: Allocations, burst behavior, back pressure, and a per-student usage dashboard. Course role: Week-3 lab and quarter-long cost control. Research role: Reference budget-governance implementation. *Status (Oct 13): Mostly built --- hard caps enforced at the gateway; tiered spend report (`scripts/budget_report.py`, cron-able) for soft warnings; instructor fleet-budget panel and a student self-service usage page (key self-lookup, no admin credentials) in the console. Remaining: burst policy and email delivery of warnings; Bursar concepts transfer if the policy layer grows.*
 
@@ -18,9 +18,7 @@ The course operates as an instrumented agent deployment: every student agent run
 
 **I6. Bake-off harness and leaderboard.** Task specification, runner, scoring, and a class leaderboard, built on existing open evaluation tooling. Course role: Bake-offs 1--3 and the reproduction challenge. Research role: The fidelity-tier environment pattern. *Status (Nov 9): V0 WORKING --- YAML task sets, sandboxed per-student runs under their own keys, correctness/cost/time scoring (cost from gateway spend deltas), and a generated leaderboard; validated on live Argonne-lane models with reference submissions (a tool-using agent beat a naive one 4/4 to 2/4, at a third the cost). Remaining: richer task types (tool provisioning, datasets) and a web leaderboard.*
 
-**I7. Consent and redaction module (phase 2, with IRB).** Opt-in flag at the gateway; de-identification at ingest (including conversion of absolute timestamps to session-relative times, per IRB protocol); export path to the open corpus. Built during the quarter; nothing is exported before IRB approval. *Status (Oct 13): Stage-1 skeleton built and tested on simulated data --- consent-filtered export, salted pseudonyms, session-relative timestamps, email/phone/CNetID redaction stubs, JSONL schema `agent-trace-corpus/v0`. Nothing is exported from real participants before IRB approval; stages 2--4 (human review) remain manual by design.*
-
-**I8. Labeling pipeline (phase 2).** LLM judges plus a human-validation interface, seeded by autopsy sessions. Built during weeks 3--6, once real traces exist. *Status: Does not exist; correctly deferred until real traces accumulate.*
+**I8. Labeling pipeline (phase 2).** LLM judges plus a human-validation interface, seeded by autopsy sessions. Built during weeks 3--6, once real traces exist. *Status: Does not exist; correctly deferred until real traces accumulate. (I7, a consent and redaction module for an IRB'd trace-donation study, was cut 2026-11-30 when the study was dropped; its stage-1 export skeleton survives in course-infra.)*
 
 **Found assets beyond the instrument list.** The [Capabilities](../Capabilities/) tutorials contain a dozen-plus worked agent examples (local agents, dashboards, multi-agent coordination, long-lived agents, governed tool use, scaled inference) --- most of the week 1--2 lab starter material already exists and needs adaptation to the gateway, not authoring.
 
@@ -30,13 +28,13 @@ The gateway routes to two model lanes with assigned roles.
 
 **Commercial frontier (default lane).** Labs, projects, and bake-offs run on frontier commercial models: The course lives or dies on whether student agents work, and long-horizon tool use is where frontier models retain a reliability edge. Funded by sponsored credits or purchase order (initiated in sprint 0).
 
-**Argonne inference service, open models (second lane).** Four jobs where it is better, not just cheaper: (1) Red-team week---deliberate injection attacks without vendor safety filters or terms-of-service confounds, on premises; (2) bulk background workloads---LLM judges, bake-off scoring, synthetic content generation; (3) a standing open-vs-frontier comparison---bake-offs optionally run on both lanes, with a model column on the leaderboard; (4) overflow if the commercial budget runs hot. Traces on this lane never leave the premises, which simplifies consent language for the research export. Lane usage is shadow-priced against student budgets (~half of frontier rates) even though lab inference is free to the course: Cost-awareness applies on every lane, and the open-vs-frontier tradeoff stays real rather than zero. Constraints: Request the allocation in sprint 0; schedule nothing graded solely on this lane (maintenance windows); the gateway provides a tool-calling shim for open-model API differences.
+**Argonne inference service, open models (second lane).** Four jobs where it is better, not just cheaper: (1) Red-team week---deliberate injection attacks without vendor safety filters or terms-of-service confounds, on premises; (2) bulk background workloads---LLM judges, bake-off scoring, synthetic content generation; (3) a standing open-vs-frontier comparison---bake-offs optionally run on both lanes, with a model column on the leaderboard; (4) overflow if the commercial budget runs hot. Traces on this lane never leave the premises. Lane usage is shadow-priced against student budgets (~half of frontier rates) even though lab inference is free to the course: Cost-awareness applies on every lane, and the open-vs-frontier tradeoff stays real rather than zero. Constraints: Request the allocation in sprint 0; schedule nothing graded solely on this lane (maintenance windows); the gateway provides a tool-calling shim for open-model API differences.
 
 ## Accounts and access
 
 Target: **One new credential per student.** The gateway key is each student's single course identity---model access on both lanes, budget enforcement, trace attribution, and login for the trace viewer and leaderboard. Students additionally need only a GitHub account (added to a course team in this org) and their CNetID.
 
-Deliberately *not* required: Commercial provider accounts (the gateway holds the keys; no side door around budgets or trace capture); individual ALCF accounts (the Argonne lane is served through a project-level service credential under the instructor's allocation---to be confirmed in sprint 0, since individual ALCF account processing for 30 students, including foreign nationals, would not complete by January); sandbox accounts (local containers on student laptops for labs; the course sandbox service authorizes by gateway identity for bake-offs and projects). Client-project teams receive client-provisioned accounts per client commitment #2, before the sprint begins.
+Deliberately *not* required: Commercial provider accounts (the gateway holds the keys; no side door around budgets or trace capture); individual ALCF accounts (the Argonne lane is served through a project-level service credential under the instructor's allocation---to be confirmed in sprint 0, since individual ALCF account processing for 30 students, including foreign nationals, would not complete by January); sandbox accounts (local containers on student laptops for labs; the course sandbox service authorizes by gateway identity for bake-offs and projects). Teams on self-proposed problems demonstrate working data and code access by week 5 (any external accounts are the problem contributor's to provision), so no project account depends on course infrastructure.
 
 **Week-0 setup assignment** (sent before the quarter; verified before session 1): Gateway key issued and smoke-tested, GitHub handle in the course team, Docker installed and working.
 
@@ -49,13 +47,13 @@ Deliberately *not* required: Commercial provider accounts (the gateway holds the
 | 2 | end Nov | **I3 + I4 v0:** Sandboxed execution, lab tool set, trace viewer. |
 | 3 | mid Dec | **I2, I5, I6 v0:** Governor policies, instructor dashboard, bake-off harness; week-6 red-team content pack. |
 | Dry run | late Dec | TAs run weeks 1--2 labs end to end on the production stack. |
-| Freeze | Jan 2 | Tag v1.0. During the quarter: Fixes only on I1--I6; build I7--I8. |
+| Freeze | Jan 2 | Tag v1.0. During the quarter: Fixes only on I1--I6; build I8. |
 
-**Priorities.** P0 (class cannot run without): I1, I3, I4. P1: I2, I5, I6. P2: I7, I8.
+**Priorities.** P0 (class cannot run without): I1, I3, I4. P1: I2, I5, I6. P2: I8.
 
 **Staffing.** One RSE or TA plus instructor; coding agents are used throughout for implementation, with the development itself instrumented---the toolchain eating its own output is part of the research program.
 
-**Risks.** (1) Token provisioning logistics (per-student access under an institutional or sponsored account) --- resolve in sprint 0. (2) IRB timing --- submit now; the course runs regardless, since I7 gates only the research export, not the class. (3) Scope creep --- the gateway is the only novel P0 component; everything else adapts existing code or tooling.
+**Risks.** (1) Token provisioning logistics (per-student access under an institutional or sponsored account) --- resolve in sprint 0. (2) Scope creep --- the gateway is the only novel P0 component; everything else adapts existing code or tooling.
 
 ## Resources (assuming 30 students)
 
@@ -63,9 +61,9 @@ Deliberately *not* required: Commercial provider accounts (the gateway holds the
 
 **People.** TA-1 (infrastructure): The committed engineering quarter---but note the build happens in November--December, before winter TA appointments begin, so the autumn gap (~2 person-months) needs RA, RSE, or hourly funding. TA-2 (course operations): At 30 students with weekly deliverables, one person cannot both run infrastructure and grade; a second TA or grader is strongly recommended. Instructor plus two TAs gives a 1:10 ratio during studio time, about the floor for hands-on teaching.
 
-**Compute and hosting.** Decided: AWS via the University of Chicago's enterprise agreement. An always-on instance hosts the gateway, trace store, and dashboards (~\$100--200/month); burst sandbox capacity runs during labs and bake-offs (~\$200--400/month in-quarter); trace storage in S3 (tens of GB---trivial). Under \$2K for the quarter. Security configuration follows the IRB commitments above. Sprint-0 confirmations: the enterprise-account route, and whether the University requires a security review for systems holding student records.
+**Compute and hosting.** Decided: AWS via the University of Chicago's enterprise agreement. An always-on instance hosts the gateway, trace store, and dashboards (~\$100--200/month); burst sandbox capacity runs during labs and bake-offs (~\$200--400/month in-quarter); trace storage in S3 (tens of GB---trivial). Under \$2K for the quarter. Security configuration follows the security requirements above. Sprint-0 confirmations: the enterprise-account route, and whether the University requires a security review for systems holding student records.
 
-**Content.** The reproduction paper set (15--30 papers with code and data, license-checked, *pre-tested by TAs for feasibility*---2--3 weeks of curation; artifact-badged papers are the shortcut); the week-6 red-team pack; 4--6 client commitments by mid-December; the IRB protocol (effort, not money, but on the critical path now).
+**Content.** The reproduction paper set (15--30 papers with code and data, license-checked, *pre-tested by TAs for feasibility*---2--3 weeks of curation; artifact-badged papers are the shortcut); the week-6 red-team pack; the project problem bank, seeded from instructor and course projects and posted by week 2 (external contributions welcome but not load-bearing).
 
 | Item | Estimate | Likely source |
 |---|---|---|
@@ -78,9 +76,9 @@ Deliberately *not* required: Commercial provider accounts (the gateway holds the
 
 | Instrument | Course use | Research thrust |
 |---|---|---|
-| I1 gateway + I4 traces | All labs, autopsies | T1 failure atlas (ingestion + lab arm) |
+| I1 gateway + I4 traces | All labs, autopsies | T1 failure atlas (ingestion format) |
 | I2 governor | Week 3, cost control | T3 anticipatory budgets |
 | I3 sandbox/permissions | Week 6 red team | T4 enforcement placement |
 | I5 dashboard | Fleet supervision | T7 oversight economics |
 | I6 harness | Bake-offs, reproduction challenge | T2 continuum environments |
-| I7 + I8 | Trace donation, autopsy labels | T1 field pilot + labeling pipeline |
+| I8 | Autopsy labels | T1 labeling pipeline |

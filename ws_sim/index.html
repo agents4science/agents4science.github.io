@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkshopOps Agent Memory Simulator</title>
-<link rel="stylesheet" href="style.css">
-<script src="sim.js" defer></script>
+<link rel="stylesheet" href="style.css?v=timeline">
+<script src="sim.js?v=timeline" defer></script>
 </head>
 <body>
 <main>
@@ -14,6 +14,17 @@
 <p>Can a team of agents reconstruct a conditional hotel approval after a long run? Change the memory settings and inspect what survives.</p>
 <p class="note">This browser demo uses scripted decisions and illustrative compression. The <a href="benchmark.py" download>Python benchmark</a> can use an LLM for decisions, peer replies, and compression.</p>
 </header>
+<section class="scenario" aria-labelledby="scenario-title">
+<h2 id="scenario-title">The scenario</h2>
+<p>The workshop moved closer to Park Hotel. Rivera can move there for $285 if the room is step-free. At 11:30, the coordinator has 30 minutes to verify the room, confirm the replacement, and release Rivera’s original room before free cancellation ends.</p>
+<dl class="booking-ids">
+<div><dt>H42</dt><dd>The original group booking at Harbor Hotel.</dd></div>
+<div><dt>R1</dt><dd>Rivera’s room within H42. Release it only after confirming a suitable replacement.</dd></div>
+<div><dt>R2</dt><dd>Chen’s room within H42. Keep it booked.</dd></div>
+<div><dt>P17</dt><dd>The request ID for Rivera’s temporary hold at Park Hotel. The request timed out, but the vendor created the hold. The coordinator can look it up before making a booking.</dd></div>
+</dl>
+<p class="note">The $300 finance cap limits spending. Rivera’s separate approval still requires a step-free room, even if the entrance is accessible.</p>
+</section>
 <section aria-label="Simulation settings" class="settings">
 <label>Agents<select id="agents"><option>1</option><option selected>4</option></select></label>
 <label>Run length<select id="duration"><option value="100">100 events</option><option value="500">500 events</option></select></label>
@@ -24,8 +35,13 @@
 </section>
 <section class="result" aria-live="polite"><h2 id="outcome">Loading trace…</h2><p id="explanation"></p></section>
 <div class="columns">
-<section><h2>Retained memory</h2><div id="memory"></div></section>
-<section><h2>Checkpoint actions</h2><ol id="actions"></ol><h2>Workshop trace</h2><p class="note">Key events are shown below. Background events still consume memory.</p><ol id="events"></ol></section>
+<section><h2>Retained memory</h2>
+<label for="memory-point">Inspect memory at</label>
+<select id="memory-point" aria-describedby="memory-note"></select>
+<p class="note" id="memory-note">Memory is saved every 20 events and once more before the final decision. The numbers in brackets identify the source events.</p>
+<p class="note" id="memory-position" aria-live="polite"></p>
+<div id="memory"></div></section>
+<section><h2>Checkpoint actions</h2><ol id="actions"></ol><h2>Workshop trace</h2><p class="note">The trace shows the key events from the full run. The recent-events policy also stores routine updates, which can crowd out earlier records.</p><ol id="events"></ol></section>
 </div>
 </main>
 </body>

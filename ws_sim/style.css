@@ -21,3 +21,9 @@ details { border-top: 1px solid #d4e0e4; padding: 8px 0; }
 summary { cursor: pointer; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-height: 1.5; }
 @media (max-width: 720px) { .columns { grid-template-columns: 1fr; } main { padding-top: 26px; } }
+.scenario { background: white; border: 1px solid #d4e0e4; border-radius: 8px; padding: 17px; margin-top: 24px; }
+.scenario > :last-child { margin-bottom: 0; }
+.booking-ids { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 12px 20px; }
+.booking-ids dt { font-weight: 700; }
+.booking-ids dd { margin: 3px 0 0; line-height: 1.4; }
+#memory-point { margin-top: 5px; }

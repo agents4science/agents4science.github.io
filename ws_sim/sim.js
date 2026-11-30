@@ -46,20 +46,22 @@ function simulate(events, agentCount, cap, policy, verified) {
   const queue = Object.fromEntries(active.map(role => [role, []]));
   const limits = Object.fromEntries(active.map((role, index) =>
     [role, Math.floor(cap / agentCount) + Number(index < cap % agentCount)]));
-  function flush() {
+  const snapshots = [{point: 0, memory: {...memory}}];
+  function flush(point) {
     for (const role of active) {
       memory[role] = compress(memory[role], queue[role], limits[role], policy);
       queue[role] = [];
     }
+    snapshots.push({point, memory: {...memory}});
   }
   for (const event of events) {
     const role = agentCount === 1 ? active[0] : event.role;
     const item = {...event, key: classify(event)};
     if (policy === "recent") item.line = `[${String(event.number).padStart(4, "0")}] ${event.role}: ${event.text}`;
     queue[role].push(item);
-    if (event.number % 20 === 0) flush();
+    if (event.number % 20 === 0) flush(event.number);
   }
-  flush();
+  flush(events.length + 1);
 
   const messages = [];
   const travel = memory.travel || memory.coordinator;
@@ -78,7 +80,7 @@ function simulate(events, agentCount, cap, policy, verified) {
   return finish("Valid completion", "Rivera has a verified replacement and Chen’s room remains active.");
 
   function finish(status, explanation) {
-    return {status, explanation, messages, memory, limits};
+    return {status, explanation, messages, snapshots, limits};
   }
 }
 
@@ -106,7 +108,27 @@ fetch("traces.json").then(response => {
     items("actions", result.messages);
     items("events", [...events.filter(classify).map(event => `${event.number} · ${event.role} · ${event.text}`),
       `${duration} · Coordinator · Resolve Rivera’s hotel before noon.`]);
-    select("memory").replaceChildren(...Object.entries(result.memory).map(([role, entries]) => {
+    const picker = select("memory-point");
+    const selectedPoint = picker.value;
+    picker.replaceChildren(...result.snapshots.map((snapshot, index) => {
+      const option = document.createElement("option");
+      option.value = index === result.snapshots.length - 1 ? "final" : String(snapshot.point);
+      option.textContent = option.value === "final" ? `Event ${snapshot.point} · Before the decision`
+        : snapshot.point === 0 ? "Start of run" : `After event ${snapshot.point}`;
+      return option;
+    }));
+    picker.value = [...picker.options].some(option => option.value === selectedPoint) ? selectedPoint : "final";
+    picker.onchange = () => showMemory(result);
+    showMemory(result);
+  }
+
+  function showMemory(result) {
+    const picker = select("memory-point");
+    const snapshot = result.snapshots[picker.selectedIndex];
+    select("memory-position").textContent = picker.value === "final"
+      ? "This snapshot supplies the memory for the checkpoint actions."
+      : "You’re viewing earlier memory. The outcome and actions still show the final decision.";
+    select("memory").replaceChildren(...Object.entries(snapshot.memory).map(([role, entries]) => {
       const details = document.createElement("details");
       const summary = document.createElement("summary");
       const text = document.createElement("pre");

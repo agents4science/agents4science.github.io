@@ -165,7 +165,7 @@ readTrace("traces.json").then(traces => {
     select("simulation-settings").hidden = replay;
     select("trace-mode-note").textContent = replay
       ? "One captured run. Four agents, 100 events, structured memory, and an 8,192-byte total cap. The vendor can verify only the entrance. Saves follow event 50 and the end of the history."
-      : "Configure the scripted run below. It illustrates memory saves without making model calls.";
+      : "Change the settings below to see how the scripted run changes. To inspect real model inputs and replies, switch to the recorded run.";
     select("outcome").textContent = "Loading trace…";
     try {
       if (replay) {

@@ -56,10 +56,9 @@ summary { cursor: pointer; }
 .memory-heading { margin-top: 20px; }
 @media (max-width: 780px) { .trace-layout { grid-template-columns: 1fr; } #events { max-height: 18rem; } }
 
-.settings { align-items: start; }
-#distance, #policy { margin-top: 5px; }
-#approval-age-help { margin: 7px 0 0; font-size: .8rem; }
+.settings { align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px 20px; }
+.settings select { margin-top: 5px; }
 
-.control-help { margin-top: 7px; font-size: .8rem; }
+.control-help { margin: 7px 0 0; font-size: .8rem; }
 .control-help p { margin: 0 0 7px; }
 .control-help p:last-child { margin-bottom: 0; }

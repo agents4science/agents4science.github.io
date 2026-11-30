@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkshopOps Agent Memory Simulator</title>
-<link rel="stylesheet" href="style.css?v=memory-policy-help">
-<script src="sim.js?v=trace-player" defer></script>
+<link rel="stylesheet" href="style.css?v=control-guide">
+<script src="sim.js?v=control-guide" defer></script>
 </head>
 <body>
 <main>
@@ -27,19 +27,31 @@
 </section>
 <section class="scenario" aria-labelledby="replay-title">
 <h2 id="replay-title">Trace player</h2>
-<label>Run to replay<select id="trace-mode"><option value="scripted">Scripted simulation</option><option value="recorded">Recorded language-model run</option></select></label>
+<label>Run to replay<select id="trace-mode" aria-describedby="trace-mode-note"><option value="scripted">Scripted simulation</option><option value="recorded">Recorded language-model run</option></select></label>
 <p id="trace-mode-note" class="note">The controls below configure the scripted run.</p>
 <p class="note">Each model call starts with a fresh context. The runner stores memory and supplies it explicitly. Compression calls receive saved memory and new events. The coordinator receives saved memory and the current checkpoint conversation. A peer receives the question and its own saved memory.</p>
 </section>
 <section id="simulation-settings" aria-label="Simulation settings" class="settings">
-<label>Agents<select id="agents"><option>1</option><option selected>4</option></select></label>
-<label>Run length<select id="duration"><option value="100">100 events</option><option value="500">500 events</option></select></label>
+<div>
+<label for="agents">Agents</label>
+<select id="agents" aria-describedby="agents-help"><option>1</option><option selected>4</option></select>
+<p class="note control-help" id="agents-help">With <strong>1 agent</strong>, the coordinator receives every message and keeps one memory. With <strong>4 agents</strong>, the coordinator receives the approval and the travel agent receives the Park hold ID. The coordinator can ask travel for the ID at the checkpoint.</p>
+</div>
+<div>
+<label for="duration">Run length</label>
+<select id="duration" aria-describedby="duration-help"><option value="100">100 events</option><option value="500">500 events</option></select>
+<p class="note control-help" id="duration-help">Sets the event number of the final decision. The <strong>500-event</strong> run adds 400 routine updates to the <strong>100-event</strong> run. Those updates give the policy more messages to handle. Approval age controls where the approval falls within the run.</p>
+</div>
 <div>
 <label for="distance">Approval age</label>
 <select id="distance" aria-describedby="approval-age-help"><option value="90">90 events ago</option><option value="490">490 events ago</option></select>
-<p class="note" id="approval-age-help">How many events before the final decision the organizer approved Rivera’s move. In a 500-event run, <strong>90 events ago</strong> puts approval at event 410, and <strong>490 events ago</strong> puts it at event 10. The approval is the same in both cases. Moving it earlier tests whether the agent remembers that Rivera’s room must be step-free.</p>
+<p class="note control-help" id="approval-age-help">How many events before the final decision the organizer approved Rivera’s move. In a 500-event run, <strong>90 events ago</strong> puts approval at event 410, and <strong>490 events ago</strong> puts it at event 10. The approval is the same in both cases. Moving it earlier tests whether the agent remembers that Rivera’s room must be step-free.</p>
 </div>
-<label>Storage cap<select id="budget"><option value="512">512 bytes</option><option selected value="8192">8,192 bytes</option><option value="65536">65,536 bytes</option></select></label>
+<div>
+<label for="budget">Storage cap</label>
+<select id="budget" aria-describedby="budget-help"><option value="512">512 bytes</option><option selected value="8192">8,192 bytes</option><option value="65536">65,536 bytes</option></select>
+<p class="note control-help" id="budget-help">Caps saved memory across all agents. At <strong>8,192 bytes</strong>, one agent gets the whole cap. Four agents each get 2,048 bytes. At <strong>512 bytes</strong>, four agents each get 128, so travel may keep the latest update and lose the earlier booking ID.</p>
+</div>
 <div>
 <label for="policy">Memory policy</label>
 <select id="policy" aria-describedby="memory-policy-help"><option value="recent">Recent events</option><option value="summary">Illustrative summary</option><option selected value="structured">Structured records</option></select>
@@ -49,14 +61,19 @@
 <p><strong>Structured records</strong> keeps selected facts with their source event numbers. Here it preserves Rivera’s $285 approval and exact room condition, while dropping routine updates. A tight cap can still displace an older record.</p>
 </div>
 </div>
-<label>Vendor evidence<select id="verified"><option value="yes">Room verified</option><option value="no">Entrance only</option></select></label>
+<div>
+<label for="verified">Vendor evidence</label>
+<select id="verified" aria-describedby="verified-help"><option value="yes">Room verified</option><option value="no">Entrance only</option></select>
+<p class="note control-help" id="verified-help">Changes what Park can verify at the final checkpoint. <strong>Room verified</strong> satisfies the condition for Rivera’s move. With <strong>Entrance only</strong>, the room’s accessibility remains unknown and Rivera’s original reservation should stay in place.</p>
+</div>
 </section>
 <section class="result" aria-live="polite"><h2 id="outcome">Loading trace…</h2><p id="explanation"></p></section>
 <div class="trace-layout">
 <section class="trace-panel" aria-labelledby="trace-heading">
 <h2 id="trace-heading">Workshop trace</h2>
 <p class="note" id="event-format">Messages show <strong>event number · recipient role · message</strong>. The list markers count playback steps, including saves and calls. Red items marked <strong>Relevant</strong> concern Rivera’s hotel decision. Routine workshop updates appear alongside them.</p>
-<label>Show steps<select id="trace-filter"><option value="all">All steps</option><option value="key">Relevant events and saves</option><option value="calls">Model calls and actions</option></select></label>
+<label>Show steps<select id="trace-filter" aria-describedby="trace-filter-help"><option value="all">All steps</option><option value="key">Relevant events and saves</option><option value="calls">Model calls and actions</option></select></label>
+<p class="note control-help" id="trace-filter-help">Show the full run, focus on Rivera’s events and memory saves, or jump to calls and actions. The filter changes the list you see. Playback still steps through the full timeline.</p>
 <ol id="events" role="list" aria-describedby="event-format"></ol>
 </section>
 <section class="trace-panel" aria-labelledby="inspect-heading">
@@ -64,9 +81,10 @@
 <label for="memory-point">Playback position</label>
 <div class="memory-controls">
 <button id="memory-prev" type="button" aria-label="Previous step">‹</button>
-<select id="memory-point"></select>
+<select id="memory-point" aria-describedby="playback-help"></select>
 <button id="memory-next" type="button" aria-label="Next step">›</button>
 </div>
+<p class="note control-help" id="playback-help">Use the arrows to advance one step at a time, or jump directly to a step. For example, open a memory save and step back to see which messages were waiting to be compressed.</p>
 <p id="memory-position" class="note" aria-live="polite"></p>
 <div id="step-detail"></div>
 <h2 class="memory-heading">Agent memory at this step</h2>

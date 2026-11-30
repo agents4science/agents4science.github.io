@@ -27,3 +27,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-hei
 .booking-ids dt { font-weight: 700; }
 .booking-ids dd { margin: 3px 0 0; line-height: 1.4; }
 #memory-point { margin-top: 5px; }
+.memory-controls { display: flex; gap: 6px; margin-top: 5px; }
+.memory-controls select { margin: 0; }
+.memory-controls button { min-width: 42px; border: 1px solid #aabcc5; border-radius: 6px; background: white; font-size: 1.4rem; color: inherit; cursor: pointer; }
+.memory-controls button:disabled { opacity: .45; cursor: default; }
+#memory h3 { font-size: .82rem; margin-bottom: 4px; }
+#memory pre { margin-top: 4px; max-height: 18rem; overflow: auto; }

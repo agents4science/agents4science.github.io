@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkshopOps Agent Memory Simulator</title>
-<link rel="stylesheet" href="style.css?v=timeline">
-<script src="sim.js?v=timeline" defer></script>
+<link rel="stylesheet" href="style.css?v=event-memory">
+<script src="sim.js?v=event-memory" defer></script>
 </head>
 <body>
 <main>
@@ -36,9 +36,13 @@
 <section class="result" aria-live="polite"><h2 id="outcome">Loading trace…</h2><p id="explanation"></p></section>
 <div class="columns">
 <section><h2>Retained memory</h2>
-<label for="memory-point">Inspect memory at</label>
+<label for="memory-point">Inspect what agents can see</label>
+<div class="memory-controls">
+<button id="memory-prev" type="button" aria-label="Previous event">‹</button>
 <select id="memory-point" aria-describedby="memory-note"></select>
-<p class="note" id="memory-note">Memory is saved every 20 events and once more before the final decision. The numbers in brackets identify the source events.</p>
+<button id="memory-next" type="button" aria-label="Next event">›</button>
+</div>
+<p class="note" id="memory-note">Step through any event. For each agent, you can see its retained memory and the messages it has received since the last save. The demo runs the agents’ decisions at the final checkpoint.</p>
 <p class="note" id="memory-position" aria-live="polite"></p>
 <div id="memory"></div></section>
 <section><h2>Checkpoint actions</h2><ol id="actions"></ol><h2>Workshop trace</h2><p class="note">The trace shows the key events from the full run. The recent-events policy also stores routine updates, which can crowd out earlier records.</p><ol id="events"></ol></section>

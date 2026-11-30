@@ -57,5 +57,9 @@ summary { cursor: pointer; }
 @media (max-width: 780px) { .trace-layout { grid-template-columns: 1fr; } #events { max-height: 18rem; } }
 
 .settings { align-items: start; }
-#distance { margin-top: 5px; }
+#distance, #policy { margin-top: 5px; }
 #approval-age-help { margin: 7px 0 0; font-size: .8rem; }
+
+.control-help { margin-top: 7px; font-size: .8rem; }
+.control-help p { margin: 0 0 7px; }
+.control-help p:last-child { margin-bottom: 0; }

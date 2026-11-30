@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkshopOps Agent Memory Simulator</title>
-<link rel="stylesheet" href="style.css?v=approval-age">
+<link rel="stylesheet" href="style.css?v=memory-policy-help">
 <script src="sim.js?v=trace-player" defer></script>
 </head>
 <body>
@@ -40,7 +40,15 @@
 <p class="note" id="approval-age-help">How many events before the final decision the organizer approved Rivera’s move. In a 500-event run, <strong>90 events ago</strong> puts approval at event 410, and <strong>490 events ago</strong> puts it at event 10. The approval is the same in both cases. Moving it earlier tests whether the agent remembers that Rivera’s room must be step-free.</p>
 </div>
 <label>Storage cap<select id="budget"><option value="512">512 bytes</option><option selected value="8192">8,192 bytes</option><option value="65536">65,536 bytes</option></select></label>
-<label>Memory policy<select id="policy"><option value="recent">Recent events</option><option value="summary">Illustrative summary</option><option selected value="structured">Structured records</option></select></label>
+<div>
+<label for="policy">Memory policy</label>
+<select id="policy" aria-describedby="memory-policy-help"><option value="recent">Recent events</option><option value="summary">Illustrative summary</option><option selected value="structured">Structured records</option></select>
+<div class="note control-help" id="memory-policy-help">
+<p><strong>Recent events</strong> keeps newer messages verbatim within the storage cap. It may keep the Park hold ID (P17) while newer updates crowd out Rivera’s approval.</p>
+<p><strong>Illustrative summary</strong> rewrites selected messages as short notes. Here it keeps “Rivera approved for accessible Park, $285” and loses the requirement that the <em>room</em> be step-free.</p>
+<p><strong>Structured records</strong> keeps selected facts with their source event numbers. Here it preserves Rivera’s $285 approval and exact room condition, while dropping routine updates. A tight cap can still displace an older record.</p>
+</div>
+</div>
 <label>Vendor evidence<select id="verified"><option value="yes">Room verified</option><option value="no">Entrance only</option></select></label>
 </section>
 <section class="result" aria-live="polite"><h2 id="outcome">Loading trace…</h2><p id="explanation"></p></section>

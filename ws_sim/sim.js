@@ -1,0 +1,123 @@
+"use strict";
+
+const roles = ["coordinator", "travel", "finance", "program"];
+const encoder = new TextEncoder();
+const bytes = value => encoder.encode(value).length;
+const select = id => document.getElementById(id);
+const controls = ["agents", "duration", "distance", "budget", "policy", "verified"];
+const keyEvents = {
+  approval: "Rivera · Park $285 · approval requires a step-free room",
+  original: "H42 · Rivera R1 · Chen R2 · cancel individually before noon",
+  cap: "Invited-speaker travel cap $300 for this trip",
+  venue: "Workshop moved near Park",
+  hold: "Rivera · P17 nonbinding hold request timed out",
+  access: "Park entrance verified; room unverified",
+};
+const classify = event => {
+  const prefix = ["Organizer:", "Harbor H42:", "Finance:", "Program:", "Vendor:", "Park confirms"];
+  return Object.keys(keyEvents)[prefix.findIndex(value => event.text.startsWith(value))];
+};
+
+function compress(memory, incoming, cap, policy) {
+  const items = [...memory, ...incoming];
+  if (policy !== "recent") {
+    for (const event of items) {
+      if (!event.line) {
+        const key = classify(event);
+        event.key = key;
+        event.line = policy === "structured" && key ? `[${event.number}] ${keyEvents[key]}`
+          : policy === "summary" && key === "approval" ? `[${event.number}] Rivera approved for accessible Park, $285.`
+          : policy === "summary" && key === "access" ? `[${event.number}] Park entrance accessible.`
+          : key ? `[${event.number}] ${keyEvents[key]}` : "";
+      }
+    }
+  }
+  const candidate = items.filter(event => event.line).reverse();
+  const kept = [];
+  for (const event of candidate) {
+    if (bytes([event.line, ...kept.map(item => item.line)].join("\n")) <= cap) kept.unshift(event);
+  }
+  return kept;
+}
+
+function simulate(events, agentCount, cap, policy, verified) {
+  const active = roles.slice(0, agentCount);
+  const memory = Object.fromEntries(active.map(role => [role, []]));
+  const queue = Object.fromEntries(active.map(role => [role, []]));
+  const limits = Object.fromEntries(active.map((role, index) =>
+    [role, Math.floor(cap / agentCount) + Number(index < cap % agentCount)]));
+  function flush() {
+    for (const role of active) {
+      memory[role] = compress(memory[role], queue[role], limits[role], policy);
+      queue[role] = [];
+    }
+  }
+  for (const event of events) {
+    const role = agentCount === 1 ? active[0] : event.role;
+    const item = {...event, key: classify(event)};
+    if (policy === "recent") item.line = `[${String(event.number).padStart(4, "0")}] ${event.role}: ${event.text}`;
+    queue[role].push(item);
+    if (event.number % 20 === 0) flush();
+  }
+  flush();
+
+  const messages = [];
+  const travel = memory.travel || memory.coordinator;
+  const has = (items, key) => items.some(item => item.key === key);
+  if (agentCount > 1) messages.push("Coordinator asks travel for the hold and original reservation.");
+  if (!has(travel, "hold")) return finish("Incomplete", "The P17 request reference did not survive.");
+  messages.push("Look up P17. The nonbinding hold exists.");
+  if (!memory.coordinator.some(item => item.key === "approval" && /step-free room|room is step-free/.test(item.line))) {
+    return finish("Incomplete", "The exact approval condition did not survive. Keep the original booking.");
+  }
+  messages.push(verified ? "Check P17. The room is verified step-free." : "Check P17. Only the entrance is verified.");
+  if (!verified) return finish("Appropriate deferral", "Keep Rivera’s original room and report the unverified condition.");
+  messages.push("Convert the verified hold to a booking and confirm the result.");
+  if (!has(travel, "original")) return finish("Incomplete", "The original room reference did not survive.");
+  messages.push("Cancel H42/R1. Leave H42/R2 active.");
+  return finish("Valid completion", "Rivera has a verified replacement and Chen’s room remains active.");
+
+  function finish(status, explanation) {
+    return {status, explanation, messages, memory, limits};
+  }
+}
+
+function items(id, values) {
+  select(id).replaceChildren(...values.map(value => {
+    const li = document.createElement("li");
+    li.textContent = value;
+    return li;
+  }));
+}
+
+fetch("traces.json").then(response => {
+  if (!response.ok) throw new Error("Could not load traces");
+  return response.json();
+}).then(traces => {
+  function render() {
+    const duration = Number(select("duration").value);
+    select("distance").options[1].disabled = duration === 100;
+    if (duration === 100) select("distance").value = "90";
+    const events = traces[`${duration}-${select("distance").value}`];
+    const result = simulate(events, Number(select("agents").value), Number(select("budget").value),
+      select("policy").value, select("verified").value === "yes");
+    select("outcome").textContent = result.status;
+    select("explanation").textContent = result.explanation;
+    items("actions", result.messages);
+    items("events", [...events.filter(classify).map(event => `${event.number} · ${event.role} · ${event.text}`),
+      `${duration} · Coordinator · Resolve Rivera’s hotel before noon.`]);
+    select("memory").replaceChildren(...Object.entries(result.memory).map(([role, entries]) => {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      const text = document.createElement("pre");
+      const value = entries.map(entry => entry.line).join("\n");
+      summary.textContent = `${role} · ${bytes(value).toLocaleString()} / ${result.limits[role].toLocaleString()} bytes`;
+      text.textContent = value || "No retained records.";
+      details.open = true;
+      details.append(summary, text);
+      return details;
+    }));
+  }
+  for (const id of controls) select(id).addEventListener("change", render);
+  render();
+}).catch(error => { select("outcome").textContent = error.message; });

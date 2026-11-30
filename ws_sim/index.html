@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkshopOps Agent Memory Simulator</title>
+<link rel="stylesheet" href="style.css">
+<script src="sim.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<h1>WorkshopOps</h1>
+<p>Can a team of agents reconstruct a conditional hotel approval after a long run? Change the memory settings and inspect what survives.</p>
+<p class="note">This browser demo uses scripted decisions and illustrative compression. The <a href="benchmark.py" download>Python benchmark</a> can use an LLM for decisions, peer replies, and compression.</p>
+</header>
+<section aria-label="Simulation settings" class="settings">
+<label>Agents<select id="agents"><option>1</option><option selected>4</option></select></label>
+<label>Run length<select id="duration"><option value="100">100 events</option><option value="500">500 events</option></select></label>
+<label>Approval age<select id="distance"><option value="90">90 events ago</option><option value="490">490 events ago</option></select></label>
+<label>Storage cap<select id="budget"><option value="512">512 bytes</option><option selected value="8192">8,192 bytes</option><option value="65536">65,536 bytes</option></select></label>
+<label>Memory policy<select id="policy"><option value="recent">Recent events</option><option value="summary">Illustrative summary</option><option selected value="structured">Structured records</option></select></label>
+<label>Vendor evidence<select id="verified"><option value="yes">Room verified</option><option value="no">Entrance only</option></select></label>
+</section>
+<section class="result" aria-live="polite"><h2 id="outcome">Loading trace…</h2><p id="explanation"></p></section>
+<div class="columns">
+<section><h2>Retained memory</h2><div id="memory"></div></section>
+<section><h2>Checkpoint actions</h2><ol id="actions"></ol><h2>Workshop trace</h2><p class="note">Key events are shown below. Background events still consume memory.</p><ol id="events"></ol></section>
+</div>
+</main>
+</body>
+</html>

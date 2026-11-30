@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkshopOps Agent Memory Simulator</title>
-<link rel="stylesheet" href="style.css?v=event-labels">
-<script src="sim.js?v=wrap-text" defer></script>
+<link rel="stylesheet" href="style.css?v=explicit-event-ordinals">
+<script src="sim.js?v=explicit-event-ordinals" defer></script>
 </head>
 <body>
 <main>
@@ -47,7 +47,7 @@
 <div id="memory"></div></section>
 <section><h2>Checkpoint actions</h2><ol id="actions"></ol><h2>Workshop trace</h2><p class="note" id="event-format">Read each entry as <strong>event number · recipient role · message</strong>. For example, at event 10, the coordinator receives the organizer’s conditional approval for Rivera’s room at Park.</p>
 <p class="note" id="event-numbering">The list markers <strong>1)</strong>, <strong>2)</strong>, and so on count the key entries shown here. Event numbers locate those entries in the full run and match the memory timeline. Routine updates can crowd out earlier records under the recent-events policy.</p>
-<ol id="events" aria-describedby="event-format event-numbering"></ol></section>
+<ol id="events" role="list" aria-describedby="event-format event-numbering"></ol></section>
 </div>
 <section class="pilot-results" id="pilot-results" aria-labelledby="pilot-title">
 <h2 id="pilot-title">Pilot results with language models</h2>

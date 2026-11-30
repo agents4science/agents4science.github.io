@@ -102,9 +102,18 @@ function explainEvent(event) {
 }
 
 function items(id, values) {
-  select(id).replaceChildren(...values.map(value => {
+  select(id).replaceChildren(...values.map((value, index) => {
     const li = document.createElement("li");
-    li.textContent = value;
+    if (id === "events") {
+      const number = document.createElement("span");
+      number.textContent = `${index + 1}) `;
+      number.setAttribute("aria-hidden", "true");
+      const message = document.createElement("span");
+      message.textContent = value;
+      li.append(number, message);
+    } else {
+      li.textContent = value;
+    }
     return li;
   }));
 }

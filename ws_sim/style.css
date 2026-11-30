@@ -55,3 +55,7 @@ summary { cursor: pointer; }
 #step-detail h3 { margin: 10px 0 3px; font-size: .85rem; }
 .memory-heading { margin-top: 20px; }
 @media (max-width: 780px) { .trace-layout { grid-template-columns: 1fr; } #events { max-height: 18rem; } }
+
+.settings { align-items: start; }
+#distance { margin-top: 5px; }
+#approval-age-help { margin: 7px 0 0; font-size: .8rem; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkshopOps Agent Memory Simulator</title>
-<link rel="stylesheet" href="style.css?v=trace-player">
+<link rel="stylesheet" href="style.css?v=approval-age">
 <script src="sim.js?v=trace-player" defer></script>
 </head>
 <body>
@@ -34,7 +34,11 @@
 <section id="simulation-settings" aria-label="Simulation settings" class="settings">
 <label>Agents<select id="agents"><option>1</option><option selected>4</option></select></label>
 <label>Run length<select id="duration"><option value="100">100 events</option><option value="500">500 events</option></select></label>
-<label>Approval age<select id="distance"><option value="90">90 events ago</option><option value="490">490 events ago</option></select></label>
+<div>
+<label for="distance">Approval age</label>
+<select id="distance" aria-describedby="approval-age-help"><option value="90">90 events ago</option><option value="490">490 events ago</option></select>
+<p class="note" id="approval-age-help">How many events before the final decision the organizer approved Rivera’s move. In a 500-event run, <strong>90 events ago</strong> puts approval at event 410, and <strong>490 events ago</strong> puts it at event 10. The approval is the same in both cases. Moving it earlier tests whether the agent remembers that Rivera’s room must be step-free.</p>
+</div>
 <label>Storage cap<select id="budget"><option value="512">512 bytes</option><option selected value="8192">8,192 bytes</option><option value="65536">65,536 bytes</option></select></label>
 <label>Memory policy<select id="policy"><option value="recent">Recent events</option><option value="summary">Illustrative summary</option><option selected value="structured">Structured records</option></select></label>
 <label>Vendor evidence<select id="verified"><option value="yes">Room verified</option><option value="no">Entrance only</option></select></label>

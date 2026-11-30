@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkshopOps Agent Memory Simulator</title>
-<link rel="stylesheet" href="style.css?v=wrap-text">
+<link rel="stylesheet" href="style.css?v=event-labels">
 <script src="sim.js?v=wrap-text" defer></script>
 </head>
 <body>
@@ -45,7 +45,9 @@
 <p class="note" id="memory-note">Step through any event. For each agent, you can see its retained memory and the messages it has received since the last save. The demo runs the agents’ decisions at the final checkpoint.</p>
 <p class="note" id="memory-position" aria-live="polite"></p>
 <div id="memory"></div></section>
-<section><h2>Checkpoint actions</h2><ol id="actions"></ol><h2>Workshop trace</h2><p class="note">The trace shows the key events from the full run. The recent-events policy also stores routine updates, which can crowd out earlier records.</p><ol id="events"></ol></section>
+<section><h2>Checkpoint actions</h2><ol id="actions"></ol><h2>Workshop trace</h2><p class="note" id="event-format">Read each entry as <strong>event number · recipient role · message</strong>. For example, at event 10, the coordinator receives the organizer’s conditional approval for Rivera’s room at Park.</p>
+<p class="note" id="event-numbering">The list markers <strong>1)</strong>, <strong>2)</strong>, and so on count the key entries shown here. Event numbers locate those entries in the full run and match the memory timeline. Routine updates can crowd out earlier records under the recent-events policy.</p>
+<ol id="events" aria-describedby="event-format event-numbering"></ol></section>
 </div>
 <section class="pilot-results" id="pilot-results" aria-labelledby="pilot-title">
 <h2 id="pilot-title">Pilot results with language models</h2>

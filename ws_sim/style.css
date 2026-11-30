@@ -39,3 +39,4 @@ summary { cursor: pointer; }
 .pilot-results h3 { margin: 0 0 12px; font-size: 1.05rem; }
 .pilot-results img { display: block; width: 100%; height: auto; }
 .pilot-results figcaption { max-width: 85ch; margin-top: 12px; line-height: 1.5; color: #38505d; }
+#events > li::marker { content: counter(list-item) ") "; }

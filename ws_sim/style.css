@@ -41,3 +41,17 @@ summary { cursor: pointer; }
 .pilot-results figcaption { max-width: 85ch; margin-top: 12px; line-height: 1.5; color: #38505d; }
 #events { list-style: none; padding-left: 0; }
 #events > li { display: grid; grid-template-columns: 2ch minmax(0, 1fr); column-gap: .45em; }
+[hidden] { display: none !important; }
+.trace-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.trace-panel { min-width: 0; background: white; padding: 18px; border: 1px solid #d4e0e4; border-radius: 8px; }
+#events { max-height: 34rem; overflow: auto; padding: 0 5px 0 0; }
+#events > li { grid-template-columns: 4ch minmax(0, 1fr); align-items: baseline; }
+.trace-ordinal { color: #486070; text-align: right; }
+.trace-button { width: 100%; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; border: 1px solid transparent; border-radius: 5px; padding: 5px 7px; overflow-wrap: anywhere; }
+.trace-button:hover, .trace-button[aria-current="step"] { background: #e1eef0; border-color: #aabcc5; }
+.trace-button.relevant { color: #9d2824; }
+.trace-tag { margin-left: .45em; font-size: .76em; font-weight: 650; }
+.trace-payload { overflow-wrap: anywhere; }
+#step-detail h3 { margin: 10px 0 3px; font-size: .85rem; }
+.memory-heading { margin-top: 20px; }
+@media (max-width: 780px) { .trace-layout { grid-template-columns: 1fr; } #events { max-height: 18rem; } }

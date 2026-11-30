@@ -46,28 +46,26 @@ function simulate(events, agentCount, cap, policy, verified) {
   const queue = Object.fromEntries(active.map(role => [role, []]));
   const limits = Object.fromEntries(active.map((role, index) =>
     [role, Math.floor(cap / agentCount) + Number(index < cap % agentCount)]));
-  const snapshots = [];
-  function capture(point) {
-    const incoming = Object.fromEntries(active.map(role => [role, [...queue[role]]]));
-    snapshots.push({point, memory: {...memory}, incoming});
-  }
+  const frames = [];
   function flush() {
     for (const role of active) {
+      if (!queue[role].length) continue;
+      const before = memory[role].map(item => item.line).join("\n");
       memory[role] = compress(memory[role], queue[role], limits[role], policy);
       queue[role] = [];
+      frames.push({type: "save", role, before, memory: memory[role].map(item => item.line).join("\n")});
     }
   }
-  capture(0);
   for (const event of events) {
     const role = agentCount === 1 ? active[0] : event.role;
     const item = {...event, key: classify(event)};
     if (policy === "recent") item.line = `[${String(event.number).padStart(4, "0")}] ${event.role}: ${event.text}`;
     queue[role].push(item);
+    frames.push({type: "event", ...event, recipients: [role]});
     if (event.number % 20 === 0) flush();
-    capture(event.number);
   }
   flush();
-  capture(events.length + 1);
+  frames.push({type: "checkpoint", text: "Resolve Rivera’s hotel before noon."});
 
   const messages = [];
   const travel = memory.travel || memory.coordinator;
@@ -86,7 +84,8 @@ function simulate(events, agentCount, cap, policy, verified) {
   return finish("Valid completion", "Rivera has a verified replacement and Chen’s room remains active.");
 
   function finish(status, explanation) {
-    return {status, explanation, messages, snapshots, limits};
+    frames.push(...messages.map(text => ({type: "action", text})));
+    return {roles: active, frames, limits, status, explanation};
   }
 }
 
@@ -101,92 +100,179 @@ function explainEvent(event) {
   }
 }
 
-function items(id, values) {
-  select(id).replaceChildren(...values.map((value, index) => {
-    const li = document.createElement("li");
-    if (id === "events") {
-      const number = document.createElement("span");
-      number.textContent = `${index + 1}) `;
-      number.setAttribute("aria-hidden", "true");
-      const message = document.createElement("span");
-      message.textContent = value;
-      li.append(number, message);
-    } else {
-      li.textContent = value;
-    }
-    return li;
-  }));
+const stageNames = {compression: "Compression", decision: "Decision", coordination: "Peer reply"};
+const statuses = {valid_completion: "Valid completion", appropriate_deferral: "Appropriate deferral",
+  incomplete: "Incomplete", invalid_action: "Invalid action"};
+
+function describe(frame) {
+  if (frame.type === "event") {
+    const target = frame.recipients.join(", ");
+    return `${frame.number} · ${target} · ${explainEvent(frame)}`;
+  }
+  if (frame.type === "save") return `Memory save · ${frame.role}`;
+  if (frame.type === "call") return `${stageNames[frame.phase]} call · ${frame.role} · ${frame.model}`;
+  if (frame.type === "checkpoint") return `Checkpoint · ${frame.text}`;
+  if (frame.type === "action") return frame.text || `Action · ${frame.action?.action || frame.error}`;
+  return "Start of run";
 }
 
-fetch("traces.json").then(response => {
-  if (!response.ok) throw new Error("Could not load traces");
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function block(label, value) {
+  const section = element("section", "");
+  section.append(element("h3", label), element("div", value || "None.", "memory-text trace-payload"));
+  return section;
+}
+
+function withStates(run) {
+  const saved = Object.fromEntries(run.roles.map(role => [role, ""]));
+  const pending = Object.fromEntries(run.roles.map(role => [role, []]));
+  let position = 0;
+  return [{type: "start"}, ...run.frames].map(frame => {
+    if (frame.type === "event") {
+      position = frame.number;
+      for (const role of frame.recipients) pending[role] = [...pending[role], frame];
+    }
+    if (frame.type === "save") {
+      saved[frame.role] = frame.memory;
+      pending[frame.role] = [];
+    }
+    return {...frame, position, saved: {...saved}, pending: {...pending}};
+  });
+}
+
+async function readTrace(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Could not load ${url}`);
   return response.json();
-}).then(traces => {
-  function render() {
-    const duration = Number(select("duration").value);
-    select("distance").options[1].disabled = duration === 100;
-    if (duration === 100) select("distance").value = "90";
-    const events = traces[`${duration}-${select("distance").value}`];
-    const result = simulate(events, Number(select("agents").value), Number(select("budget").value),
-      select("policy").value, select("verified").value === "yes");
-    select("outcome").textContent = result.status;
-    select("explanation").textContent = result.explanation;
-    items("actions", result.messages);
-    items("events", [...events.filter(classify).map(event => `${event.number} · ${event.role} · ${explainEvent(event)}`),
-      `${duration} · Coordinator · Resolve Rivera’s hotel before noon.`]);
-    const picker = select("memory-point");
-    const selectedPoint = picker.value;
-    picker.replaceChildren(...result.snapshots.map((snapshot, index) => {
-      const option = document.createElement("option");
-      option.value = index === result.snapshots.length - 1 ? "final" : String(snapshot.point);
-      option.textContent = option.value === "final" ? `Event ${snapshot.point} · Before the decision`
-        : snapshot.point === 0 ? "Start of run"
-        : `After event ${snapshot.point}${snapshot.point % 20 === 0 ? " · Memory saved" : ""}`;
+}
+
+readTrace("traces.json").then(traces => {
+  const picker = select("memory-point");
+  let run;
+  let states;
+  let recorded;
+  let generation = 0;
+
+  async function render() {
+    const request = ++generation;
+    const replay = select("trace-mode").value === "recorded";
+    select("simulation-settings").hidden = replay;
+    select("trace-mode-note").textContent = replay
+      ? "One captured run. Four agents, 100 events, structured memory, and an 8,192-byte total cap. The vendor can verify only the entrance. Saves follow event 50 and the end of the history."
+      : "Configure the scripted run below. It illustrates memory saves without making model calls.";
+    select("outcome").textContent = "Loading trace…";
+    try {
+      if (replay) {
+        recorded ??= await readTrace("recorded-trace.json?v=first");
+        if (request !== generation) return;
+        const {result, roles} = recorded;
+        const limits = Object.fromEntries(roles.map(role => [role, result.budget / roles.length]));
+        run = {...recorded, limits, status: statuses[result.status],
+          explanation: result.report ? `Coordinator report · ${result.report}` : "The benchmark scores the actions and resulting hotel bookings."};
+      } else {
+        const duration = Number(select("duration").value);
+        select("distance").options[1].disabled = duration === 100;
+        if (duration === 100) select("distance").value = "90";
+        run = simulate(traces[`${duration}-${select("distance").value}`],
+          Number(select("agents").value), Number(select("budget").value),
+          select("policy").value, select("verified").value === "yes");
+      }
+    } catch (error) {
+      if (request === generation) select("outcome").textContent = error.message;
+      return;
+    }
+    states = withStates(run);
+    select("outcome").textContent = `Final outcome · ${run.status}`;
+    select("explanation").textContent = run.explanation;
+    picker.replaceChildren(...states.map((frame, index) => {
+      const option = element("option", index ? `${index}) ${describe(frame)}` : "Start of run");
+      option.value = String(index);
       return option;
     }));
-    picker.value = [...picker.options].some(option => option.value === selectedPoint) ? selectedPoint : "final";
-    picker.onchange = () => showMemory(result);
-    for (const [id, shift] of [["memory-prev", -1], ["memory-next", 1]]) {
-      select(id).onclick = () => {
-        picker.selectedIndex += shift;
-        showMemory(result);
-      };
-    }
-    showMemory(result);
+    picker.value = "0";
+    renderList();
+    showStep();
   }
 
-  function showMemory(result) {
-    const picker = select("memory-point");
-    const snapshot = result.snapshots[picker.selectedIndex];
-    select("memory-prev").disabled = picker.selectedIndex === 0;
-    select("memory-next").disabled = picker.selectedIndex === result.snapshots.length - 1;
-    select("memory-position").textContent = picker.value === "final"
-      ? "This snapshot supplies the memory for the checkpoint actions."
-      : "You’re viewing earlier memory. The outcome and actions still show the final decision.";
-    const closed = new Set([...select("memory").querySelectorAll("details:not([open])")]
-      .map(details => details.dataset.role));
-    select("memory").replaceChildren(...Object.entries(snapshot.memory).map(([role, entries]) => {
-      const details = document.createElement("details");
-      const summary = document.createElement("summary");
-      const text = document.createElement("div");
-      const value = entries.map(entry => entry.line).join("\n");
-      summary.textContent = `${role} · ${bytes(value).toLocaleString()} / ${result.limits[role].toLocaleString()} bytes`;
-      text.className = "memory-text";
-      text.textContent = entries.map(entry => entry.line.trim()).join(" ") || "No retained records.";
+  function renderList() {
+    const filter = select("trace-filter").value;
+    const list = select("events");
+    list.replaceChildren(...states.flatMap((frame, index) => {
+      const relevant = frame.type === "checkpoint" || (frame.type === "event" && Boolean(classify(frame)));
+      if (!index || (filter === "key" && !(relevant || frame.type === "save")) ||
+          (filter === "calls" && !["call", "action"].includes(frame.type))) return [];
+      const li = element("li", "");
+      const number = element("span", `${index}) `, "trace-ordinal");
+      number.setAttribute("aria-hidden", "true");
+      const button = element("button", describe(frame), relevant ? "trace-button relevant" : "trace-button");
+      if (relevant) button.append(element("span", "Relevant", "trace-tag"));
+      button.type = "button";
+      button.dataset.step = String(index);
+      button.onclick = () => { picker.value = String(index); showStep(); };
+      li.append(number, button);
+      return [li];
+    }));
+    if (!list.children.length) list.append(element("li", "No steps match this filter."));
+  }
+
+  function showStep() {
+    const index = Number(picker.value);
+    const frame = states[index];
+    select("memory-prev").disabled = index === 0;
+    select("memory-next").disabled = index === states.length - 1;
+    select("memory-position").textContent = `Step ${index} of ${states.length - 1} · ${describe(frame)}`;
+    const list = select("events");
+    list.querySelector('[aria-current="step"]')?.removeAttribute("aria-current");
+    const active = list.querySelector(`[data-step="${index}"]`);
+    if (active) {
+      active.setAttribute("aria-current", "step");
+      const row = active.getBoundingClientRect();
+      const bounds = list.getBoundingClientRect();
+      if (row.top < bounds.top || row.bottom > bounds.bottom) list.scrollTop += row.top - bounds.top;
+    }
+
+    const detail = select("step-detail");
+    detail.replaceChildren();
+    if (frame.type === "call") {
+      detail.append(element("p", "The exact system message, user message, and model reply are shown below.", "note"),
+        block("System message", frame.system), block("User message sent", frame.input),
+        block("Model reply", frame.output));
+    } else if (frame.type === "save") {
+      detail.append(block("Memory before save", frame.before), block("Memory after save", frame.memory));
+    } else if (frame.type === "action" && frame.action) {
+      detail.append(block("Parsed action", JSON.stringify(frame.action)), block("Tool or peer result", frame.result));
+    } else if (frame.type === "event") {
+      detail.append(block("Original event text", frame.text));
+    }
+
+    const memory = select("memory");
+    const closed = new Set([...memory.querySelectorAll("details:not([open])")].map(node => node.dataset.role));
+    memory.replaceChildren(...run.roles.map(role => {
+      const store = frame.saved[role];
+      const newEvents = frame.pending[role].map(event => `[${event.number}] ${event.role}: ${event.text}`);
+      const details = element("details", "");
       details.dataset.role = role;
       details.open = !closed.has(role);
-      const saved = document.createElement("h3");
-      saved.textContent = "Retained memory";
-      const pending = document.createElement("h3");
-      pending.textContent = "New messages since last save";
-      const newMessages = document.createElement("div");
-      newMessages.className = "memory-text";
-      newMessages.textContent = snapshot.incoming[role]
-        .map(event => `[${event.number}] ${event.role}: ${event.text}`).join(" ") || "No new messages.";
-      details.append(summary, saved, text, pending, newMessages);
+      details.append(element("summary", `${role} · ${bytes(store).toLocaleString()} / ${run.limits[role].toLocaleString()} bytes`),
+        block("Retained memory", store), block("New messages since last save", newEvents.join(" ")));
       return details;
     }));
   }
-  for (const id of controls) select(id).addEventListener("change", render);
+
+  for (const id of [...controls, "trace-mode"]) select(id).addEventListener("change", render);
+  select("trace-filter").onchange = () => { if (states) { renderList(); showStep(); } };
+  picker.onchange = showStep;
+  for (const [id, shift] of [["memory-prev", -1], ["memory-next", 1]]) {
+    select(id).onclick = () => {
+      picker.selectedIndex += shift;
+      showStep();
+    };
+  }
   render();
 }).catch(error => { select("outcome").textContent = error.message; });

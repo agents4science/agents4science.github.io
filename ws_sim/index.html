@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkshopOps Agent Memory Simulator</title>
-<link rel="stylesheet" href="style.css?v=explicit-event-ordinals">
-<script src="sim.js?v=explicit-event-ordinals" defer></script>
+<link rel="stylesheet" href="style.css?v=trace-player">
+<script src="sim.js?v=trace-player" defer></script>
 </head>
 <body>
 <main>
 <header>
 <h1>WorkshopOps</h1>
 <p>Can a team of agents reconstruct a conditional hotel approval after a long run? Change the memory settings and inspect what survives.</p>
-<p class="note">This browser demo uses scripted decisions and illustrative compression. The <a href="benchmark.py" download>Python benchmark</a> can use an LLM for decisions, peer replies, and compression.</p>
+<p class="note">Replay a scripted scenario or inspect a recorded run with real model calls. The <a href="benchmark.py" download>Python benchmark</a> can use an LLM for decisions, peer replies, and compression.</p>
 </header>
 <section class="scenario" aria-labelledby="scenario-title">
 <h2 id="scenario-title">The scenario</h2>
@@ -25,7 +25,13 @@
 </dl>
 <p class="note">The $300 finance cap limits spending. Rivera’s separate approval still requires a step-free room, even if the entrance is accessible.</p>
 </section>
-<section aria-label="Simulation settings" class="settings">
+<section class="scenario" aria-labelledby="replay-title">
+<h2 id="replay-title">Trace player</h2>
+<label>Run to replay<select id="trace-mode"><option value="scripted">Scripted simulation</option><option value="recorded">Recorded language-model run</option></select></label>
+<p id="trace-mode-note" class="note">The controls below configure the scripted run.</p>
+<p class="note">Each model call starts with a fresh context. The runner stores memory and supplies it explicitly. Compression calls receive saved memory and new events. The coordinator receives saved memory and the current checkpoint conversation. A peer receives the question and its own saved memory.</p>
+</section>
+<section id="simulation-settings" aria-label="Simulation settings" class="settings">
 <label>Agents<select id="agents"><option>1</option><option selected>4</option></select></label>
 <label>Run length<select id="duration"><option value="100">100 events</option><option value="500">500 events</option></select></label>
 <label>Approval age<select id="distance"><option value="90">90 events ago</option><option value="490">490 events ago</option></select></label>
@@ -34,24 +40,30 @@
 <label>Vendor evidence<select id="verified"><option value="yes">Room verified</option><option value="no">Entrance only</option></select></label>
 </section>
 <section class="result" aria-live="polite"><h2 id="outcome">Loading trace…</h2><p id="explanation"></p></section>
-<div class="columns">
-<section><h2>Retained memory</h2>
-<label for="memory-point">Inspect what agents can see</label>
+<div class="trace-layout">
+<section class="trace-panel" aria-labelledby="trace-heading">
+<h2 id="trace-heading">Workshop trace</h2>
+<p class="note" id="event-format">Messages show <strong>event number · recipient role · message</strong>. The list markers count playback steps, including saves and calls. Red items marked <strong>Relevant</strong> concern Rivera’s hotel decision. Routine workshop updates appear alongside them.</p>
+<label>Show steps<select id="trace-filter"><option value="all">All steps</option><option value="key">Relevant events and saves</option><option value="calls">Model calls and actions</option></select></label>
+<ol id="events" role="list" aria-describedby="event-format"></ol>
+</section>
+<section class="trace-panel" aria-labelledby="inspect-heading">
+<h2 id="inspect-heading">Inspect a step</h2>
+<label for="memory-point">Playback position</label>
 <div class="memory-controls">
-<button id="memory-prev" type="button" aria-label="Previous event">‹</button>
-<select id="memory-point" aria-describedby="memory-note"></select>
-<button id="memory-next" type="button" aria-label="Next event">›</button>
+<button id="memory-prev" type="button" aria-label="Previous step">‹</button>
+<select id="memory-point"></select>
+<button id="memory-next" type="button" aria-label="Next step">›</button>
 </div>
-<p class="note" id="memory-note">Step through any event. For each agent, you can see its retained memory and the messages it has received since the last save. The demo runs the agents’ decisions at the final checkpoint.</p>
-<p class="note" id="memory-position" aria-live="polite"></p>
-<div id="memory"></div></section>
-<section><h2>Checkpoint actions</h2><ol id="actions"></ol><h2>Workshop trace</h2><p class="note" id="event-format">Read each entry as <strong>event number · recipient role · message</strong>. For example, at event 10, the coordinator receives the organizer’s conditional approval for Rivera’s room at Park.</p>
-<p class="note" id="event-numbering">The list markers <strong>1)</strong>, <strong>2)</strong>, and so on count the key entries shown here. Event numbers locate those entries in the full run and match the memory timeline. Routine updates can crowd out earlier records under the recent-events policy.</p>
-<ol id="events" role="list" aria-describedby="event-format event-numbering"></ol></section>
+<p id="memory-position" class="note" aria-live="polite"></p>
+<div id="step-detail"></div>
+<h2 class="memory-heading">Agent memory at this step</h2>
+<div id="memory"></div>
+</section>
 </div>
 <section class="pilot-results" id="pilot-results" aria-labelledby="pilot-title">
 <h2 id="pilot-title">Pilot results with language models</h2>
-<p>We ran 124 trials with GPT-4o mini and GPT-4.1 mini using the Python benchmark. Across the trials we varied agent count, run length, approval age, storage cap, and memory policy. The browser exercise above is scripted. Its controls do not change these plots.</p>
+<p>We ran 124 trials with GPT-4o mini and GPT-4.1 mini using the Python benchmark. Across the trials we varied agent count, run length, approval age, storage cap, and memory policy. The replay above is separate from the runs summarized in these plots.</p>
 <p class="note">All trials use one seeded workshop. Each tested configuration aims to pair a verified step-free room with an entrance-only result. Four slow trials were stopped before completion. An appropriate deferral counts as correct when only the entrance can be verified.</p>
 <figure>
 <h3>1. Checkpoint outcomes with the original tool instructions</h3>

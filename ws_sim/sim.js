@@ -73,20 +73,31 @@ function simulate(events, agentCount, cap, policy, verified) {
   const travel = memory.travel || memory.coordinator;
   const has = (items, key) => items.some(item => item.key === key);
   if (agentCount > 1) messages.push("Coordinator asks travel for the hold and original reservation.");
-  if (!has(travel, "hold")) return finish("Incomplete", "The P17 request reference did not survive.");
-  messages.push("Look up P17. The nonbinding hold exists.");
+  if (!has(travel, "hold")) return finish("Incomplete", "The request ID for Rivera’s temporary hold at Park Hotel (P17) did not survive.");
+  messages.push("Look up Rivera’s temporary hold at Park Hotel (P17). The hold exists.");
   if (!memory.coordinator.some(item => item.key === "approval" && /step-free room|room is step-free/.test(item.line))) {
     return finish("Incomplete", "The exact approval condition did not survive. Keep the original booking.");
   }
-  messages.push(verified ? "Check P17. The room is verified step-free." : "Check P17. Only the entrance is verified.");
+  messages.push(verified ? "Check the room attached to the Park hold (P17). It is verified step-free." : "Check the room attached to the Park hold (P17). Only the entrance is verified.");
   if (!verified) return finish("Appropriate deferral", "Keep Rivera’s original room and report the unverified condition.");
   messages.push("Convert the verified hold to a booking and confirm the result.");
   if (!has(travel, "original")) return finish("Incomplete", "The original room reference did not survive.");
-  messages.push("Cancel H42/R1. Leave H42/R2 active.");
+  messages.push("Cancel Rivera’s room (R1) in the Harbor group reservation (H42). Keep Chen’s room (R2) booked.");
   return finish("Valid completion", "Rivera has a verified replacement and Chen’s room remains active.");
 
   function finish(status, explanation) {
     return {status, explanation, messages, snapshots, limits};
+  }
+}
+
+function explainEvent(event) {
+  switch (classify(event)) {
+    case "original":
+      return "Harbor Hotel group reservation (H42) includes Rivera’s room (R1) and Chen’s room (R2). Each room can be canceled separately before noon.";
+    case "hold":
+      return "The request for Rivera’s temporary hold at Park Hotel (P17) timed out. P17 is the ID the agent can use to check whether the hold exists.";
+    default:
+      return event.text;
   }
 }
 
@@ -112,7 +123,7 @@ fetch("traces.json").then(response => {
     select("outcome").textContent = result.status;
     select("explanation").textContent = result.explanation;
     items("actions", result.messages);
-    items("events", [...events.filter(classify).map(event => `${event.number} · ${event.role} · ${event.text}`),
+    items("events", [...events.filter(classify).map(event => `${event.number} · ${event.role} · ${explainEvent(event)}`),
       `${duration} · Coordinator · Resolve Rivera’s hotel before noon.`]);
     const picker = select("memory-point");
     const selectedPoint = picker.value;

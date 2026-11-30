@@ -33,3 +33,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; line-hei
 .memory-controls button:disabled { opacity: .45; cursor: default; }
 #memory h3 { font-size: .82rem; margin-bottom: 4px; }
 #memory pre { margin-top: 4px; max-height: 18rem; overflow: auto; }
+.pilot-results { margin-top: 40px; }
+.pilot-results h2 { font-size: 1.65rem; }
+.pilot-results > p { max-width: 78ch; }
+.pilot-results figure { margin: 18px 0; padding: 18px; background: white; border: 1px solid #d4e0e4; border-radius: 8px; }
+.pilot-results h3 { margin: 0 0 12px; font-size: 1.05rem; }
+.pilot-results img { display: block; width: 100%; height: auto; }
+.pilot-results figcaption { max-width: 85ch; margin-top: 12px; line-height: 1.5; color: #38505d; }

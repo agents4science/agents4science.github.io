@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkshopOps Agent Memory Simulator</title>
-<link rel="stylesheet" href="style.css?v=event-memory">
+<link rel="stylesheet" href="style.css?v=pilot-results">
 <script src="sim.js?v=booking-ids" defer></script>
 </head>
 <body>
@@ -47,6 +47,41 @@
 <div id="memory"></div></section>
 <section><h2>Checkpoint actions</h2><ol id="actions"></ol><h2>Workshop trace</h2><p class="note">The trace shows the key events from the full run. The recent-events policy also stores routine updates, which can crowd out earlier records.</p><ol id="events"></ol></section>
 </div>
+<section class="pilot-results" id="pilot-results" aria-labelledby="pilot-title">
+<h2 id="pilot-title">Pilot results with language models</h2>
+<p>We ran 124 trials with GPT-4o mini and GPT-4.1 mini using the Python benchmark. Across the trials we varied agent count, run length, approval age, storage cap, and memory policy. The browser exercise above is scripted. Its controls do not change these plots.</p>
+<p class="note">All trials use one seeded workshop. Each tested configuration aims to pair a verified step-free room with an entrance-only result. Four slow trials were stopped before completion. An appropriate deferral counts as correct when only the entrance can be verified.</p>
+<figure>
+<h3>1. Checkpoint outcomes with the original tool instructions</h3>
+<a href="results/pilot_outcomes.png"><img src="results/pilot_outcomes.png" alt="Heatmap of correct outcomes across models, run lengths, agent counts, storage caps, and memory policies. No completed trial scored a correct outcome." loading="lazy"></a>
+<figcaption>Each cell counts correct outcomes out of completed trials in that configuration. The 69 completed trials in this sweep had zero correct outcomes. Gray indicates an untested configuration or an incomplete pair. The panels with 500 events and different approval ages compare recall distance at the same run length.</figcaption>
+</figure>
+<figure>
+<h3>2. Which booking IDs survived in memory?</h3>
+<a href="results/identifier_retention.png"><img src="results/identifier_retention.png" alt="Retention of the Park hold and Harbor reservation and room IDs at 512 and 8,192 bytes." loading="lazy"></a>
+<figcaption>The chart counts appearances of each exact ID in any agent’s retained memory in the GPT-4o mini main sweep. With 8,192 bytes, the structured writer kept the Park hold ID (P17) in 4 of 8 trials and Rivera’s original room ID (R1) in 0 of 8. Losing R1 makes it harder to release Rivera’s room without affecting Chen’s.</figcaption>
+</figure>
+<figure>
+<h3>3. Evidence controls and tool instructions</h3>
+<a href="results/oracle_outcomes.png"><img src="results/oracle_outcomes.png" alt="Three sets of eight evidence-control trials. Correct outcomes rise from zero with the original interface to five with explicit tool names and rules." loading="lazy"></a>
+<figcaption>For these controls, agents received the relevant records directly, with the same role-based visibility. The original interface yielded 0 correct outcomes in 8 trials. Explicit action names and preconditions yielded 5 in 8, including one completed move. The gap shows how the tool interface can affect outcomes even when the evidence is available.</figcaption>
+</figure>
+<figure>
+<h3>4. Checkpoint outcomes with explicit tool instructions</h3>
+<a href="results/explicit_outcomes.png"><img src="results/explicit_outcomes.png" alt="Heatmap comparing recent events and structured memory with explicit tool instructions across both models and run lengths." loading="lazy"></a>
+<figcaption>This follow-up compared recent and structured memory at 8,192 bytes. Eight of 31 completed trials appropriately deferred. None completed a verified move. The separate evidence controls are shown in plot 3. Summary memory was outside this follow-up.</figcaption>
+</figure>
+<figure>
+<h3>5. Token use with the original tool instructions</h3>
+<a href="results/pilot_cost.png"><img src="results/pilot_cost.png" alt="Scatterplot of total model tokens for original-instruction trials, grouped by decision model and memory policy." loading="lazy"></a>
+<figcaption>Each point is one trial. The horizontal axis is total reported model tokens on a logarithmic scale, including memory compression, decisions, and peer replies. Circles indicate one agent and triangles indicate four. GPT-4o mini writes the learned memories in both model conditions.</figcaption>
+</figure>
+<figure>
+<h3>6. Token use with explicit tool instructions</h3>
+<a href="results/explicit_cost.png"><img src="results/explicit_cost.png" alt="Scatterplot of total model tokens for trials with explicit tool instructions, with correct deferrals, incomplete runs, and invalid actions marked separately." loading="lazy"></a>
+<figcaption>Token use for the follow-up shown in plot 4, with the same accounting as plot 5. Green points are correct outcomes, all of which were deferrals in these memory trials. A longer run can spend more on rewriting memory before reaching the same hotel decision.</figcaption>
+</figure>
+</section>
 </main>
 </body>
 </html>

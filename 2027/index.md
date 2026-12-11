@@ -16,7 +16,7 @@ Two 80-minute sessions per week (MW 3:00--4:20pm). Each session opens with a bri
 Three recurring rituals:
 
 - **Bake-offs.** Several times during the quarter, everyone's agent attempts the same scientific task on a shared harness, with results on a class leaderboard. Before each one, the class predicts the leaderboard; scoring runs live in the closing minutes of the session, predictions against results. Some bake-offs fix the spend and score what you achieve within it. Graded on participation and writeup, not rank.
-- **Failure autopsies.** Each session, one student presents their *worst* agent trace of the week: symptom first (final output, cost, duration), and the room commits to a diagnosis before the trace is opened. Failure is data here.
+- **Failure autopsies.** Each session, two students present their *worst* agent traces of the week: symptom first (final output, cost, duration), and the room commits to a diagnosis before each trace is opened. Failure is data here.
 - **Red-team week.** In week 6, you attack each other's agents with adversarially crafted content, then measure which defenses actually work.
 
 ## The project
@@ -41,7 +41,7 @@ Four commitments make a proposed problem gradeable. A one-page specification---g
 | 7 | Feb 15, 17 | Multi-agent systems and delegation; project launch | Project sprint 1 | Project plan + first traces |
 | 8 | Feb 22, 24 | Agents for scientific facilities; evaluation | Project sprint 2; standups | Working prototype |
 | 9 | Mar 1, 3 | What agents mean for computer science | Project sprint 3; dress rehearsals | Final prototype |
-| 10 | Mar 10 only *(Mar 8 is reading period)* | --- | **Demo day** | Demo, report, and your best + worst trace |
+| 10 | Mar 10 only *(Mar 8 is reading period)* | --- | **Demo day,** run as a fair: every team's agent attempts its held-out task live, in parallel, at its own table; selected showcase runs on screen | Demo, report, and your best + worst trace |
 
 Readings each week pair one foundational paper with one current one; the list builds on the [2026 curriculum](../Class/curriculum.md) and the instructor's article *Agency as a New Organizing Abstraction for Computer Science* (CACM, 2026).
 <!-- TODO: per-week reading list; add arXiv link when posted -->

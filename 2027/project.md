@@ -29,7 +29,7 @@ On the quality of the agent, the rigor of the reports, the correctness of the di
 
 ## Demo day
 
-Your agent attempts a **held-out paper it has never seen, live**. Nobody in the room, including you, knows whether it will succeed. That is the honest test of whether you built an agent or a script.
+Demo day runs as a fair. Every team's agent attempts a **held-out paper it has never seen, live**, in parallel at the team's own table, while staff and project stakeholders circulate and results aggregate on the leaderboard; a few teams then run showcase attempts on the room screen. Nobody in the room, including you, knows whether yours will succeed. That is the honest test of whether you built an agent or a script.
 
 ## Why this project
 

@@ -52,7 +52,7 @@ Weekly labs and bake-off writeups 40%; project (plan, prototype, demo, report) 4
 
 ## Infrastructure
 
-All students work through a course gateway that provides per-student model access, token budgets, and automatic trace capture, with sandboxed tool execution and a shared bake-off harness. The components are described in the [instrument development plan](instruments.md); they build on the group's [Bursar](../Bursar/), [Resource Rights](../ResourceRights/), and [agentic capabilities](../Capabilities/) work. Token budgets are provided; you will not pay for API access.
+All students work through a course gateway that provides per-student model access, token budgets, and automatic trace capture, with sandboxed tool execution and a shared bake-off harness. Setup happens before the quarter: see the [week-0 assignment](week0.md). The components are described in the [instrument development plan](instruments.md); they build on the group's [Bursar](../Bursar/), [Resource Rights](../ResourceRights/), and [agentic capabilities](../Capabilities/) work. Token budgets are provided; you will not pay for API access.
 
 ---
 

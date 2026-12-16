@@ -3,7 +3,7 @@
 *CMSC 35370-1, The University of Chicago. Instructor: Ian Foster. Winter quarter 2027, January 4 -- March 10, Mondays and Wednesdays 3:00--4:20pm, room TBA.*
 <!-- TODO: room (when assigned) — request a flat active-learning room: tables, power, two screens (briefing + fleet dashboard); ask before winter assignments finalize. TA names, office hours -->
 
-The 2027 edition of [AI Agents for Science](../Class/) is rebuilt around a single principle: **you learn agents by running them, breaking them, and fixing them**. Lectures are compressed into short briefings; most class time is lab and studio. Every student ships something every week, and the class itself operates as an instrumented agent deployment: every student receives a token budget with a visible governor, agents act through sandboxed tools, and the instructors supervise the fleet through an oversight dashboard. When your agent exhausts its budget or gets hijacked by a malicious web page, that is the curriculum.
+The 2027 edition of [AI Agents for Science](../Class/) is rebuilt around a single principle: **you learn agents by running them, breaking them, and fixing them**. Lectures are compressed into short briefings; most class time is lab and studio. Every student ships something every week, and the class itself operates as an instrumented agent deployment: every student receives a token budget with a visible governor, agents act through sandboxed tools, and the instructors supervise the fleet through an oversight dashboard. When your agent exhausts its budget or gets hijacked by a malicious web page, the trace goes on the screen and the room diagnoses it.
 
 A frontier model can write most of the code in this course in one shot. It cannot answer for an agent that runs for hours against a real environment on a finite budget: decide what is worth attempting, predict what it will cost, diagnose why it failed, and say what deserves trust. The course grades those judgments. You may use agents for everything; you must be able to defend everything.
 
@@ -43,8 +43,8 @@ Four commitments make a proposed problem gradeable. A one-page specification---g
 | 9 | Mar 1, 3 | What agents mean for computer science | Project sprint 3; dress rehearsals | Final prototype |
 | 10 | Mar 10 only *(Mar 8 is reading period)* | --- | **Demo day,** run as a fair: every team's agent attempts its held-out task live, in parallel, at its own table; selected showcase runs on screen | Demo, report, and your best + worst trace |
 
-Readings each week pair one foundational paper with one current one; the list builds on the [2026 curriculum](../Class/curriculum.md) and the instructor's article *Agency as a New Organizing Abstraction for Computer Science* (CACM, 2026).
-<!-- TODO: per-week reading list; add arXiv link when posted -->
+Readings each week pair one foundational paper with one current one; the list builds on the [2026 curriculum](../Class/curriculum.md).
+<!-- TODO: per-week reading list -->
 
 ## Grading
 
@@ -52,7 +52,7 @@ Weekly labs and bake-off writeups 40%; project (plan, prototype, demo, report) 4
 
 ## Infrastructure
 
-All students work through a course gateway that provides per-student model access, token budgets, and automatic trace capture, with sandboxed tool execution and a shared bake-off harness. Setup happens before the quarter: see the [week-0 assignment](week0.md). The components are described in the [instrument development plan](instruments.md); they build on the group's [Bursar](../Bursar/), [Resource Rights](../ResourceRights/), and [agentic capabilities](../Capabilities/) work. Token budgets are provided; you will not pay for API access.
+All students work through a course gateway that provides per-student model access, token budgets, and automatic trace capture, with sandboxed tool execution and a shared bake-off harness. Setup happens before the quarter: see the [week-0 assignment](week0.md). The components are described in the [instrument development plan](instruments.md). Token budgets are provided; you will not pay for API access.
 
 ---
 

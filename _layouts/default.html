@@ -83,25 +83,7 @@
       padding: 1.5rem;
     }
 
-    /* Basic table styling for markdown tables */
-    .site-content table {
-      border-collapse: collapse;
-      margin: 1rem 0;
-      font-size: 0.9rem;
-    }
-    .site-content th,
-    .site-content td {
-      border: 1px solid #ddd;
-      padding: 0.5rem 0.75rem;
-      text-align: left;
-    }
-    .site-content th {
-      background: #f6f8fa;
-      font-weight: 600;
-    }
-    .site-content tr:hover {
-      background: #f9f9f9;
-    }
+    /* Table styling lives in assets/css/style.css */
 
     /* Allow wide content to scroll horizontally on mobile */
     .site-content > div {
@@ -109,7 +91,7 @@
     }
   </style>
 </head>
-<body>
+<body{% if page.url contains '/2027/' %} class="course-2027"{% endif %}>
   {% include header.html %}
   <main class="site-content markdown-body">
     {{ content }}

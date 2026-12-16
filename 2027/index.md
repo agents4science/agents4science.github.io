@@ -3,21 +3,21 @@
 *CMSC 35370-1, The University of Chicago. Instructor: Ian Foster. Winter quarter 2027, January 4 -- March 10, Mondays and Wednesdays 3:00--4:20pm, room TBA.*
 <!-- TODO: room (when assigned) — request a flat active-learning room: tables, power, two screens (briefing + fleet dashboard); ask before winter assignments finalize. TA names, office hours -->
 
-The 2027 edition of [AI Agents for Science](../Class/) is rebuilt around a single principle: **you learn agents by running them, breaking them, and fixing them**. Lectures are compressed into short briefings; most class time is lab and studio. Every student ships something every week, and the class itself operates as an instrumented agent deployment: every student receives a token budget with a visible governor, agents act through sandboxed tools, and the instructors supervise the fleet through an oversight dashboard. When your agent exhausts its budget or gets hijacked by a malicious web page, that is not an inconvenience---it is the curriculum.
+The 2027 edition of [AI Agents for Science](../Class/) is rebuilt around a single principle: **you learn agents by running them, breaking them, and fixing them**. Lectures are compressed into short briefings; most class time is lab and studio. Every student ships something every week, and the class itself operates as an instrumented agent deployment: every student receives a token budget with a visible governor, agents act through sandboxed tools, and the instructors supervise the fleet through an oversight dashboard. When your agent exhausts its budget or gets hijacked by a malicious web page, that is the curriculum.
 
-A frontier model can write most of the code in this course in one shot. What it cannot do is answer for an agent that runs for hours against a real environment on a finite budget: decide what is worth attempting, predict what it will cost, diagnose why it failed, and say what deserves trust. Those judgments are what the course grades. You may use agents for everything; you must be able to defend everything.
+A frontier model can write most of the code in this course in one shot. It cannot answer for an agent that runs for hours against a real environment on a finite budget: decide what is worth attempting, predict what it will cost, diagnose why it failed, and say what deserves trust. The course grades those judgments. You may use agents for everything; you must be able to defend everything.
 
 The course serves both **computer scientists** (how do we build and govern these systems?) and **domain scientists** (what can they do for my science, and when should I trust them?). No prior agent experience is required; comfort with Python and the command line is assumed.
 
 ## Format
 
-Two 80-minute sessions per week (MW 3:00--4:20pm). Each session opens with a briefing of at most 20 minutes---usually a narrated live agent run rather than slides, failures included---and the remainder is hands-on lab and studio work. Studio work runs in pairs with rotating roles: one drives, the other watches the live trace and reports what the agent is actually doing. The instructor's fleet dashboard stays on a room screen throughout; help goes to whoever it shows stuck, not whoever raises a hand first.
+Two 80-minute sessions per week (MW 3:00--4:20pm). Each session opens with a briefing of at most 20 minutes---usually a narrated live agent run rather than slides, failures included---and the remainder is hands-on lab and studio work. Studio work runs in pairs with rotating roles: one drives, the other watches the live trace and reports what the agent is doing. The instructor's fleet dashboard stays on a room screen throughout; help goes to whoever it shows stuck, not whoever raises a hand first.
 
 Three recurring rituals:
 
 - **Bake-offs.** Several times during the quarter, everyone's agent attempts the same scientific task on a shared harness, with results on a class leaderboard. Before each one, the class predicts the leaderboard; scoring runs live in the closing minutes of the session, predictions against results. Some bake-offs fix the spend and score what you achieve within it. Graded on participation and writeup, not rank.
-- **Failure autopsies.** Each session, two students present their *worst* agent traces of the week: symptom first (final output, cost, duration), and the room commits to a diagnosis before each trace is opened. Failure is data here.
-- **Red-team week.** In week 6, you attack each other's agents with adversarially crafted content, then measure which defenses actually work.
+- **Failure autopsies.** Each session, two students present their *worst* agent traces of the week: symptom first (final output, cost, duration), and the room commits to a diagnosis before each trace is opened.
+- **Red-team week.** In week 6, you attack each other's agents with adversarially crafted content, then measure which defenses work.
 
 ## The project
 
@@ -48,7 +48,7 @@ Readings each week pair one foundational paper with one current one; the list bu
 
 ## Grading
 
-Weekly labs and bake-off writeups 40%; project (plan, prototype, demo, report) 40%; autopsy presentation and participation 20%. Using agents to do the work is not cheating---it is the point---but you must disclose how, you are responsible for everything you submit, and you must be able to defend it: explain or modify any line, justify any claim, on request. Lab and bake-off writeups open with a prediction of where the agent will fail and what it will cost, and close with the postmortem; calibration counts toward the writeup grade.
+Weekly labs and bake-off writeups 40%; project (plan, prototype, demo, report) 40%; autopsy presentation and participation 20%. Using agents to do the work is not cheating but the point; you must disclose how, you are responsible for everything you submit, and you must be able to defend it: explain or modify any line, justify any claim, on request. Lab and bake-off writeups open with a prediction of where the agent will fail and what it will cost, and close with the postmortem; calibration counts toward the writeup grade.
 
 ## Infrastructure
 

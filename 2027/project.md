@@ -6,12 +6,12 @@
 
 In weeks 7--9, your team of two builds a **reusable reproduction agent**---not a one-off script---and runs it against a portfolio of published papers, attempting end-to-end computational reproduction: Obtain the code and data, set up the environment, run the analysis, and compare outputs against the published figures and tables. Papers come from a curated set that the teaching staff has license-checked and pre-tested for feasibility, so no team's quarter dies to a broken artifact.
 
-Everyone piloted this in week 5 (Bake-off 3: Reproduce one figure). The project is the full version: More papers, a real agent, and serious analysis.
+Everyone piloted this in week 5 (Bake-off 3: Reproduce one figure). The project is the full version: More papers, a reusable agent, and a self-analysis of the runs.
 
 ## Two tracks
 
 - **Breadth.** 2--4 papers, reproduced as far as the agent can get. Stresses robustness, generalization across repositories, and cost control.
-- **Depth.** One genuinely hard paper, end to end. Stresses persistence, environment wrangling, and judgment about when to stop.
+- **Depth.** One hard paper, end to end. Stresses persistence, environment wrangling, and judgment about when to stop.
 
 Ambitious extensions for either track: Apply a paper's method to a new dataset, or document an actual error in a published analysis.
 
@@ -29,7 +29,7 @@ On the quality of the agent, the rigor of the reports, the correctness of the di
 
 ## Demo day
 
-Demo day runs as a fair. Every team's agent attempts a **held-out paper it has never seen, live**, in parallel at the team's own table, while staff and project stakeholders circulate and results aggregate on the leaderboard; a few teams then run showcase attempts on the room screen. Nobody in the room, including you, knows whether yours will succeed. That is the honest test of whether you built an agent or a script.
+Demo day runs as a fair. Every team's agent attempts a **held-out paper it has never seen, live**, in parallel at the team's own table, while staff and project stakeholders circulate and results aggregate on the leaderboard; a few teams then run showcase attempts on the room screen. Nobody in the room, including you, knows whether yours will succeed. That is the test of whether you built an agent or a script.
 
 ## Why this project
 

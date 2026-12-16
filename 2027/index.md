@@ -11,7 +11,7 @@ The course serves both **computer scientists** (how do we build and govern these
 
 ## Format
 
-Two 80-minute sessions per week (MW 3:00--4:20pm). Each session opens with a briefing of at most 20 minutes---usually a narrated live agent run rather than slides, failures included---and the remainder is hands-on lab and studio work. Studio work runs in pairs with rotating roles: one drives, the other watches the live trace and reports what the agent is doing. The instructor's fleet dashboard stays on a room screen throughout; help goes to whoever it shows stuck, not whoever raises a hand first.
+Two 80-minute sessions per week (MW 3:00--4:20pm). Each session opens with a briefing of at most 20 minutes---usually a narrated live agent run rather than slides, failures included---and the remainder is hands-on lab and studio work. Studio work runs in teams of three with rotating roles: one drives, one watches the live trace and reports what the agent is doing, and one tracks spend against the plan and calls when to stop. The instructor's fleet dashboard stays on a room screen throughout; help goes to whoever it shows stuck, not whoever raises a hand first.
 
 Three recurring rituals:
 
@@ -23,9 +23,9 @@ Three recurring rituals:
 
 The spine of the course is the **reproduction challenge**: build an agent that attempts end-to-end computational reproduction of results from published papers (paper + data + code in; reproduction report + full execution trace out). Reproducibility is a real scientific problem, the task is unambiguous, and every hard issue in agentic AI shows up on the way: cost control, tool failures, provenance, knowing when to stop. Full specification, tracks, deliverables, and grading: [the default project](project.md).
 
-In the final three weeks, teams of two either push the reproduction challenge further or take on a **problem they propose themselves**: a concrete task a real stakeholder wants done---a recurring analysis in your research group, a backlog of instrument logs, a tool your collaboration keeps wishing existed. A problem bank seeded from instructor and course projects is posted in week 2 for teams without a problem of their own, and external research groups are welcome to contribute to it ([contributing a problem](clients.md)).
+In the final three weeks, teams of three either push the reproduction challenge further or take on a **problem they propose themselves**: a concrete task a real stakeholder wants done---a recurring analysis in your research group, a backlog of instrument logs, a tool your collaboration keeps wishing existed. A problem bank seeded from instructor and course projects is posted in week 2 for teams without a problem of their own, and external research groups are welcome to contribute to it ([contributing a problem](clients.md)).
 
-Four commitments make a proposed problem gradeable. A one-page specification---goal, success criteria, out of scope---is due at the end of week 3 and approved, possibly after one revision, in week 4. Data and code access is demonstrated by week 5: the agent touches the real data, even trivially. A named stakeholder outside the team (advisor, labmate, problem contributor) spends thirty minutes a week with the team during the sprint. And the success criteria are pre-registered, so the demo is judged against what was promised. The gate is the end of week 6---approved specification and demonstrated access, or the team takes the reproduction track. Nobody's grade depends on a third party's responsiveness, and a team that loses a member merges into another or continues solo with adjusted scope, settled at the gate.
+Four commitments make a proposed problem gradeable. A one-page specification---goal, success criteria, out of scope---is due at the end of week 3 and approved, possibly after one revision, in week 4. Data and code access is demonstrated by week 5: the agent touches the real data, even trivially. A named stakeholder outside the team (advisor, labmate, problem contributor) spends thirty minutes a week with the team during the sprint. And the success criteria are pre-registered, so the demo is judged against what was promised. The gate is the end of week 6---approved specification and demonstrated access, or the team takes the reproduction track. Nobody's grade depends on a third party's responsiveness, and a team that loses a member continues as a pair with adjusted scope, settled at the gate.
 <!-- TODO: seed and post the problem bank before week 2 (Jan 11); fold in external contributions as they arrive -->
 
 ## Schedule
@@ -33,7 +33,7 @@ Four commitments make a proposed problem gradeable. A one-page specification---g
 | Week | Dates | Briefing themes | Lab / studio | Deliverable |
 |---|---|---|---|---|
 | 1 | Jan 4, 6 | What is an agent? From models to agents | Build a bare agent loop from scratch (no framework, ~100 lines) | Working tool-calling agent, defended live |
-| 2 | Jan 11, 13 | Tools, environments, MCP | Add search and sandboxed code execution; your traces are captured from day one; problem bank posted, project pairs form | Instrumented agent; **Bake-off 1:** data extraction |
+| 2 | Jan 11, 13 | Tools, environments, MCP | Add search and sandboxed code execution; your traces are captured from day one; problem bank posted, project teams form | Instrumented agent; **Bake-off 1:** data extraction |
 | 3 | Jan 20 only *(no class Jan 18, MLK Day)* | Memory, persistence, budgets | Add memory; meet your budget governor | Agent that survives budget pressure; **project spec due** |
 | 4 | Jan 25, 27 | Literature agents; RAG | Synthesis with verified citations; **autopsies begin** (one per session); spec feedback and revisions | **Bake-off 2:** evidence gathering, claims checked |
 | 5 | Feb 1, 3 | Data and code agents | Sandboxed analysis of real datasets | **Bake-off 3:** reproduce one figure from a published paper; **project data access demonstrated** |

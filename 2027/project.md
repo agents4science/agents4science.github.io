@@ -33,4 +33,4 @@ Demo day runs as a fair. Every team's agent attempts a **held-out paper it has n
 
 ## Why this project
 
-The inputs are unambiguous, results are comparable across teams, and every hard problem in agentic AI appears along the way: Budgets, provenance, tool failures, knowing when to stop. The outputs are real contributions---collectively, the class produces a set of reproduction reports.
+The inputs are unambiguous, results are comparable across teams, and every hard problem in agentic AI appears along the way: Budgets, provenance, tool failures, knowing when to stop. Collectively, the class produces a set of reproduction reports.

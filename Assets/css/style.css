@@ -1,0 +1,223 @@
+/* Agents for Science — site stylesheet.
+   Palette derives from the node logo: green #50B87D, blue #4A90D9,
+   violet #7C5CBF. Text links use darkened steps of the same hues so
+   contrast clears 4.5:1 on both surfaces. */
+
+:root {
+  --surface: #ffffff;
+  --surface-2: #f6f7f8;
+  --ink: #1b1f23;
+  --ink-2: #57606a;
+  --ink-3: #8b949e;
+  --rule: #e4e7eb;
+  --rule-strong: #c9ced4;
+  --accent: #2e8c5d;        /* green, darkened for text/rules */
+  --accent-bright: #50B87D; /* logo green, for marks on light gray */
+  --link: #2a6cb0;          /* blue, darkened for text */
+  --violet: #6a4fae;
+  --code-bg: #f3f4f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #15181b;
+    --surface-2: #1d2125;
+    --ink: #e8eaed;
+    --ink-2: #9aa4ae;
+    --ink-3: #6e7781;
+    --rule: #2b3137;
+    --rule-strong: #3d444c;
+    --accent: #58bd85;
+    --accent-bright: #58bd85;
+    --link: #6aa9e9;
+    --violet: #9f87d9;
+    --code-bg: #22272c;
+  }
+}
+
+html { background: var(--surface); }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---- measure: readable column, wide elements may escape it ---- */
+.markdown-body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* ---- headings ---- */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.75rem;
+}
+.markdown-body h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+/* short accent rule under the page title */
+.markdown-body h1::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  background: var(--accent-bright);
+  border-radius: 1.5px;
+}
+.markdown-body h2 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.markdown-body h3 {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin-top: 2rem;
+}
+
+/* ---- text ---- */
+.markdown-body p, .markdown-body ul, .markdown-body ol {
+  margin: 0 0 1rem;
+}
+.markdown-body li { margin: 0.35rem 0; }
+.markdown-body li::marker { color: var(--ink-3); }
+.markdown-body a {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.markdown-body a:hover { border-bottom-color: var(--link); }
+.markdown-body strong { font-weight: 650; }
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+.markdown-body blockquote {
+  margin: 1.25rem 0;
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  border-left: 3px solid var(--rule-strong);
+  color: var(--ink-2);
+}
+
+/* the italic metadata line that opens each course page */
+.markdown-body h1 + p > em,
+.markdown-body h1 + p > em a {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.markdown-body h1 + p {
+  margin-bottom: 2rem;
+}
+
+/* ---- code ---- */
+.markdown-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+}
+.markdown-body pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+  margin: 1.25rem 0;
+}
+.markdown-body pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.82rem;
+}
+
+/* ---- tables: hairline rows, no cell borders ---- */
+.site-content table {
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  width: 100%;
+}
+.site-content th {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--rule-strong);
+  padding: 0.5rem 0.9rem 0.5rem 0;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.site-content td {
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.6rem 0.9rem 0.6rem 0;
+  vertical-align: top;
+  text-align: left;
+}
+.site-content tr:hover { background: var(--surface-2); }
+/* first column (week number / item) quietly emphasized */
+.site-content td:first-child {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* ---- images ---- */
+.markdown-body img { max-width: 100%; height: auto; border-radius: 6px; }
+
+/* ---- course pages (body.course-2027): masthead motif ---- */
+/* A single decorative element: the node-and-edge glyph from the site
+   logo, enlarged and set above the title. Geometry, not ornament. */
+.course-2027 .markdown-body h1 {
+  position: relative;
+  padding-top: 2.6rem;
+}
+.course-2027 .markdown-body h1::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 84px;
+  height: 32px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 32"><line x1="7" y1="16" x2="40" y2="7" stroke="%23b6bcc4" stroke-width="1.5"/><line x1="7" y1="16" x2="40" y2="25" stroke="%23b6bcc4" stroke-width="1.5"/><line x1="40" y1="7" x2="73" y2="16" stroke="%23b6bcc4" stroke-width="1.5"/><line x1="40" y1="25" x2="73" y2="16" stroke="%23b6bcc4" stroke-width="1.5"/><circle cx="7" cy="16" r="5" fill="%2350B87D"/><circle cx="40" cy="7" r="5" fill="%234A90D9"/><circle cx="40" cy="25" r="5" fill="%237C5CBF"/><circle cx="73" cy="16" r="5" fill="%23808890"/></svg>');
+}
+
+/* schedule table may use the full header width on wide screens */
+@media (min-width: 64rem) {
+  .course-2027 .site-content > div { overflow-x: visible; }
+  .course-2027 .site-content table {
+    width: min(62rem, calc(100vw - 3rem));
+    margin-left: calc((46rem - 3rem - min(62rem, 100vw - 3rem)) / 2);
+  }
+}
+
+/* ---- header / footer refinements over the inline basics ---- */
+.site-header { border-bottom: 1px solid var(--rule); background: var(--surface-2); }
+.site-footer { border-top: 1px solid var(--rule); background: var(--surface-2); }
+@media (prefers-color-scheme: dark) {
+  .site-header, .site-footer { background: var(--surface-2); }
+  .site-header a, .site-nav a { color: var(--ink-2); }
+  .site-footer, .footer-right { color: var(--ink-3); }
+}

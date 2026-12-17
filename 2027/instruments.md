@@ -83,7 +83,7 @@ Deliberately *not* required: Commercial provider accounts (the gateway holds the
 
 **Priorities.** P0 (class cannot run without): I1, I3, I4. P1: I2, I5, I6. P2: I8.
 
-**Staffing.** One appointed TA plus instructor, plus a mentor bench: group members and guest contributors who each own one week (briefing as a live run + studio design, dry-run in January) and float during studio sessions, routed by the fleet dashboard. Mentors coach; grading stays with appointed staff. At 40 students the studio floor is four staff in the room, and a second appointed TA or grader remains the sharpest gap. Coding agents are used throughout for implementation, with the development itself instrumented---the toolchain eating its own output is part of the research program.
+**Staffing.** Instructor and one appointed TA, plus a floor rotation of four group members: two on the floor each ordinary session, all four for week 1, the red-team week, and demo day, routed by the fleet dashboard. A mentor bench of guest contributors each own one week (briefing as a live run + studio design, dry-run in January). Mentors and floor staff coach; grading stays with appointed staff, and a second appointed TA or grader remains the sharpest gap. Coding agents are used throughout for implementation, with the development itself instrumented---the toolchain eating its own output is part of the research program.
 
 **Risks.** (1) Token provisioning logistics (per-student access under an institutional or sponsored account) --- resolve in sprint 0. (2) Scope creep --- the gateway is the only novel P0 component; everything else adapts existing code or tooling.
 

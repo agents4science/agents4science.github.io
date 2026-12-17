@@ -4,7 +4,7 @@
 
 ## The task
 
-In weeks 7--9, your team of three builds a **reusable reproduction agent**---not a one-off script---and runs it against a portfolio of published papers, attempting end-to-end computational reproduction: Obtain the code and data, set up the environment, run the analysis, and compare outputs against the published figures and tables. Papers come from a curated set that the teaching staff has license-checked and pre-tested for feasibility, so no team's quarter dies to a broken artifact.
+In weeks 7--9, your team of two builds a **reusable reproduction agent**---not a one-off script---and runs it against a portfolio of published papers, attempting end-to-end computational reproduction: Obtain the code and data, set up the environment, run the analysis, and compare outputs against the published figures and tables. Papers come from a curated set that the teaching staff has license-checked and pre-tested for feasibility, so no team's quarter dies to a broken artifact.
 
 Everyone piloted this in week 5 (Bake-off 3: Reproduce one figure). The project is the full version: More papers, a reusable agent, and a self-analysis of the runs.
 

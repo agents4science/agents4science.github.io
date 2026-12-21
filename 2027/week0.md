@@ -10,7 +10,9 @@ The course ships code from day one, so setup happens before day one. Four steps;
 
    ```bash
    git clone https://github.com/agents4science/agent-starter
-   cd agent-starter && pip install -r requirements.txt && pip install -e .
+   cd agent-starter
+   python -m venv .venv && source .venv/bin/activate
+   pip install -r requirements.txt && pip install -e .
    export AGENTS_GATEWAY_KEY=sk-...   # your key
    python smoke_test.py
    ```

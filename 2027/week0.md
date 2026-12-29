@@ -6,12 +6,12 @@ The course ships code from day one, so setup happens before day one. Four steps;
 
 1. **A laptop you will bring to every session**, able to run Docker: macOS, Windows 11 with WSL2, or Linux, with 8 GB+ of RAM. Chromebooks and iPads will not work — if that's what you have, write to me now and we'll arrange a fallback.
 2. **Install** Python 3.11+ and [Docker Desktop](https://docs.docker.com/desktop/), and confirm `docker run hello-world` succeeds.
-3. **Your gateway key** arrives by email in late December — one per student, your single course identity (model access, budget, traces, leaderboard). Treat it like a password. Then:
+3. **Your gateway key** arrives by email in late December — one per student, your single course identity (model access, budget, traces, leaderboard). Treat it like a password. On Ubuntu, including WSL2, first run `sudo apt update && sudo apt install -y python3-venv`. Then:
 
    ```bash
    git clone https://github.com/agents4science/agent-starter
    cd agent-starter
-   python -m venv .venv && source .venv/bin/activate
+   python3 -m venv .venv && source .venv/bin/activate
    pip install -r requirements.txt && pip install -e .
    export AGENTS_GATEWAY_KEY=sk-...   # your key
    python smoke_test.py

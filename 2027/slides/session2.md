@@ -31,9 +31,13 @@ needs both tools in sequence:
 
 - What changed in your system prompt to make the model *chain* them?
 - Note it in your writeup. This is Monday's material arriving early.
+- Already chaining? The **cost challenge**: same PASS, fewest tokens.
+  Current reference: ~800. Next Wednesday's bake-off breaks ties by spend.
 
 ## Before Monday
 
 - Writeup in your work repo if not already in: what failed first,
   what it cost, one trace link
 - Monday: tools, environments, MCP — and the problem bank posts next week
+- This week's shelf (optional, like every week but week 6): Toolformer,
+  and the MCP introduction — agents4science.dev/2027/readings.html

@@ -134,4 +134,8 @@ Build the loop you just watched, from scratch. ~100 lines, no framework.
 - Done when `python smoke_test.py --lab yourfile.py` passes
 - Due Wednesday 3:00pm in your work repo; defended live Wednesday
 
+Done early? The stretch: a second tool — then the **cost challenge**:
+the same PASS, fewest tokens. The reference does it in ~800. Beat it.
+
 Stuck more than 10 minutes: raise a hand. The dashboard sees you either way.
+Stuck tonight: the discussion board on Canvas.

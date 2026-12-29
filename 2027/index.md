@@ -43,8 +43,10 @@ Four commitments make a proposed problem gradeable. A one-page specification---g
 | 9 | Mar 1, 3 | What agents mean for computer science | Project sprint 3; dress rehearsals | Final prototype |
 | 10 | Mar 10 only *(Mar 8 is reading period)* | --- | **Demo day,** run as a fair: every team's agent attempts its held-out task live, in parallel, at its own table; selected showcase runs on screen | Demo, report, and your best + worst trace |
 
-Readings each week pair one foundational paper with one current one; the list builds on the [2026 curriculum](../Class/curriculum.md).
-<!-- TODO: per-week reading list -->
+Each week posts two papers worth your time---one foundational, one current---building on the [2026 curriculum](../Class/curriculum.md). They are optional, with one exception: read the prompt-injection paper before red-team week; your attacks will be better for it.
+<!-- TODO: curate the per-week shelf from the 2026 curriculum -->
+<!-- Decided 2026-12-28: readings optional (no graded surface exists for them); week-6 exception is load-bearing. -->
+
 
 ## Grading
 

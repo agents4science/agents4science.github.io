@@ -107,7 +107,7 @@ Examines why multi-agent systems fail and methods for safety and guardrails.
 *Slides:* [Lecture 11 slides](Assets/Lecture_11_web.pdf).
 
 *Readings:*  
-- *[Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2408.00154).*  
+- *[Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657).*  
 - *[AGrail: A Lifelong Agent Guardrail with Effective and Adaptive Safety Detection](https://arxiv.org/abs/2502.11448).*  
 - *[Improve accuracy by adding Automated Reasoning checks in Amazon Bedrock Guardrails](https://aws.amazon.com/bedrock/).*
 

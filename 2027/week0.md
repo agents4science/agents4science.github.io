@@ -20,6 +20,6 @@ The course ships code from day one, so setup happens before day one. Four steps;
    `SMOKE TEST PASSED` plus a link to your first trace means you are ready.
 4. **Join the course GitHub team**: accept the invitation sent with your key, and confirm you can see the course organization.
 
-If anything fails, post in the course channel before January 1 — setup problems are routine and fixable in minutes with help, and miserable to debug at 2:55pm on January 4. Students who arrive without a working setup spend session 1 doing this instead of the first lab.
+If anything fails, post on [Ed Discussion](https://canvas.uchicago.edu/courses/76903) (through the course Canvas page) before January 1 — setup problems are routine and fixable in minutes with help, and miserable to debug at 2:55pm on January 4. Students who arrive without a working setup spend session 1 doing this instead of the first lab.
 
 What happens in session 1: you build a working tool-calling agent from scratch, in class. See [Lab 1](https://github.com/agents4science/agent-starter/blob/master/LAB1.md).

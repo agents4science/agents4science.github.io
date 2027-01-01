@@ -137,5 +137,11 @@ Build the loop you just watched, from scratch. ~100 lines, no framework.
 Done early? The stretch: a second tool — then the **cost challenge**:
 the same PASS, fewest tokens. The reference does it in ~800. Beat it.
 
+Setup not working? Tell a staff member **now** — they'll pull you aside
+and fix it while everyone else builds. Don't sit on it.
+
 Stuck more than 10 minutes: raise a hand. The dashboard sees you either way.
 Stuck tonight: the discussion board on Canvas.
+
+This week's optional shelf: the ReAct paper — the loop you built today,
+as a paper — at agents4science.dev/2027/readings.html
